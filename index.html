@@ -128,7 +128,7 @@ footer a{color:var(--ink);margin-right:18px}
   <!-- ===== Study spots (sample data: replace with real places) ===== -->
   <section class="wrap" id="spots">
     <h2>Sofia Study Spots</h2>
-    <p class="lead">These four are made-up sample listings. Swap in places you’ve actually tested.</p>
+    <p class="lead">Your cozy Sofia laptop-and-latte cheat sheet—filtered by vibe, Wi-Fi, outlets, and budget.</p>
     <div class="filters" role="group" aria-label="Filter study spots">
       <button class="btn alt" data-filter="all" aria-pressed="true">All</button>
       <button class="btn alt" data-filter="quiet" aria-pressed="false">Quiet</button>
@@ -245,12 +245,18 @@ document.querySelectorAll('[data-open]').forEach(b => b.onclick = () =>
   openModal(b.parentElement.querySelector('h3').textContent, articles[b.dataset.open]));
 
 /* ----- Study spots: edit this list to add real places ----- */
-const spots = [
-  {name:'The Linen Corner', area:'Oborishte', noise:'Quiet', wifi:5, outlets:'Lots of outlets', tags:['quiet','wifi','outlets']},
-  {name:'Matcha & Margins', area:'Lozenets', noise:'Soft buzz', wifi:4, outlets:'Lots of outlets', tags:['wifi','outlets']},
-  {name:'Page Turner Room', area:'Studentski Grad', noise:'Quiet', wifi:3, outlets:'Few outlets', tags:['quiet','budget']},
-  {name:'Sunday Beans', area:'Center', noise:'Lively', wifi:4, outlets:'Some outlets', tags:['wifi','budget']}
-];
+  const spots = [
+    {name:'Dabov Specialty Coffee', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi','outlets']},
+    {name:'Chucky\'s Coffee House', area:'Oborishte', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi','outlets']},
+    {name:'Cafeteria', area:'Lozenets', noise:'Quiet', wifi:5, outlets:'Lots of outlets', tags:['quiet','wifi','outlets']},
+    {name:'Barista Coffee and More', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi','outlets']},
+    {name:'+точка (Plustočka)', area:'Oborishte', noise:'Quiet', wifi:4, outlets:'Some outlets', tags:['quiet','wifi','budget']},
+    {name:'Urban Coffee / Kofeina', area:'Center', noise:'Lively', wifi:4, outlets:'Lots of outlets', tags:['wifi','outlets','budget']},
+    {name:'Tea House (Чайната)', area:'Center', noise:'Quiet', wifi:4, outlets:'Few outlets', tags:['quiet','wifi','budget']},
+    {name:'Mekitsa & Coffee', area:'Studentski Grad', noise:'Lively', wifi:3, outlets:'Few outlets', tags:['budget']},
+    {name:'Ma Baker', area:'Sofia', noise:'Lively', wifi:4, outlets:'Some outlets', tags:['wifi']}
+  ];
+
 $('#spotGrid').innerHTML = spots.map(s => `
   <article class="card" data-tags="${s.tags.join(' ')}">
     <h3>${s.name}</h3><p>${s.area}</p>
