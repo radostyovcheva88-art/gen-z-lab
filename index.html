@@ -98,6 +98,7 @@ footer a{color:var(--ink);margin-right:18px}
       <li><a href="#spots">Sofia Study Spots</a></li>
       <li><a href="#macros">Macros Calculator</a></li>
       <li><a href="#templates">Templates</a></li>
+      <li><a href="#recipes">Recipes</a></li>
     </ul>
   </nav>
 </header>
@@ -172,6 +173,13 @@ footer a{color:var(--ink);margin-right:18px}
       </div>
     </div>
   </section>
+  <!-- ===== High-Protein Recipes ===== -->
+<section class="wrap" id="recipes">
+  <h2>High-Protein Meals</h2>
+  <p class="lead">Quick, zero-fuss meals to actually hit the numbers you just calculated.</p>
+  <div class="grid" id="recipeGrid"></div>
+</section>
+
 
   <!-- ===== Templates ===== -->
   <section class="wrap" id="templates">
@@ -261,13 +269,65 @@ $('#spotGrid').innerHTML = spots.map(s => `
   <article class="card" data-tags="${s.tags.join(' ')}">
     <h3>${s.name}</h3><p>${s.area}</p>
     <div class="tags"><span class="tag peri">Noise: ${s.noise}</span><span class="tag butter">Wi-Fi ${s.wifi}/5</span><span class="tag">🔌 ${s.outlets}</span>${s.tags.includes('budget') ? '<span class="tag blush">Budget-friendly</span>' : ''}</div>
-    <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('study cafe ' + s.area + ' Sofia')}">View on Map</a>
+   <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Sofia Bulgaria')}">View on Map</a>
+
   </article>`).join('');
 
 document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => {
   const f = btn.dataset.filter;
   document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn));
   document.querySelectorAll('[data-tags]').forEach(c => c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f));
+});
+
+/* ----- High-Protein Recipes ----- */
+const recipes = [
+  {
+    id: 'r1',
+    name: 'High-Protein Tortilla Wrap',
+    time: '10 min',
+    kcal: 420,
+    protein: 34,
+    carbs: 36,
+    fat: 14,
+    details: `<p><strong>Prep:</strong> 10 min · <strong>Macros:</strong> ~420 kcal | 34g P | 36g C | 14g F</p><h3>Ingredients</h3><ul><li>1 large tortilla wrap</li><li>120g cooked chicken breast (or turkey)</li><li>30g crumbled feta cheese</li><li>Handful of fresh veggies (lettuce, tomato, cucumber)</li><li>1–2 tbsp zero-calorie sauce</li></ul><h3>Steps</h3><ul><li>Layer the veggies, chicken, and feta down the center of the wrap.</li><li>Drizzle with sauce, roll tightly, and toast in a dry pan or air fryer for 2–3 minutes until crispy.</li></ul>`
+  },
+  {
+    id: 'r2',
+    name: 'Air Fryer Crispy Chicken Bowl',
+    time: '15 min',
+    kcal: 480,
+    protein: 45,
+    carbs: 42,
+    fat: 12,
+    details: `<p><strong>Prep:</strong> 15 min · <strong>Macros:</strong> ~480 kcal | 45g P | 42g C | 12g F</p><h3>Ingredients</h3><ul><li>150g chicken breast, cubed</li><li>150g cooked rice or baby potatoes</li><li>Mixed salad veggies</li><li>Garlic powder, paprika, salt, pepper</li></ul><h3>Steps</h3><ul><li>Season the chicken cubes and air fry at 190°C for 10–12 minutes, shaking halfway.</li><li>Serve over warm rice or potatoes with fresh veggies on the side.</li></ul>`
+  },
+  {
+    id: 'r3',
+    name: 'Creamy Milk Protein Shake',
+    time: '3 min',
+    kcal: 240,
+    protein: 33,
+    carbs: 15,
+    fat: 4,
+    details: `<p><strong>Prep:</strong> 3 min · <strong>Macros:</strong> ~240 kcal | 33g P | 15g C | 4g F</p><h3>Ingredients</h3><ul><li>1 scoop whey protein</li><li>300ml low-fat milk</li><li>Ice cubes (optional)</li></ul><h3>Steps</h3><ul><li>Pour the milk into your shaker first, add the whey protein, and shake for 20 seconds until completely smooth.</li></ul>`
+  }
+];
+
+$('#recipeGrid').innerHTML = recipes.map(r => `
+  <article class="card">
+    <span class="tag butter">${r.time}</span>
+    <h3>${r.name}</h3>
+    <div class="tags">
+      <span class="tag peri">${r.protein}g protein</span>
+      <span class="tag blush">${r.kcal} kcal</span>
+    </div>
+    <button class="btn alt" data-recipe="${r.id}">Read Recipe</button>
+  </article>
+`).join('');
+
+document.querySelectorAll('[data-recipe]').forEach(b => b.onclick = () => {
+  const rec = recipes.find(r => r.id === b.dataset.recipe);
+  openModal(rec.name, rec.details);
 });
 
 /* ----- Macros: Mifflin-St Jeor ----- */
