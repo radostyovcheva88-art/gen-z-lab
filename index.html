@@ -188,12 +188,14 @@ footer a{color:var(--ink);margin-right:18px}
 </section>
 
 
-  <!-- ===== Templates ===== -->
-  <section class="wrap" id="templates">
-    <h2>Templates &amp; Vision Boards</h2>
-    <p class="lead">Free starter outlines you can copy into your favorite app.</p>
-    <div class="grid" id="templateGrid"></div>
-  </section>
+  <!-- ===== Templates & Vision Boards ===== -->
+<section class="wrap" id="templates">
+  <h2>Templates & Vision Boards</h2>
+  <p class="lead">Visual boards to save or print—plus a practical guide to actually turning them into results.</p>
+
+  <div class="grid" id="templateGrid"></div>
+</section>
+
 </main>
 
 <footer>
@@ -423,31 +425,91 @@ $('#calcForm').onsubmit = e => {
   for (const [id, v] of Object.entries({kcal, protein, carbs, fats})) $('#'+id).textContent = Math.round(v);
 };
 
-/* ----- Templates ----- */
+/* ----- Templates & Vision Board Guide ----- */
 const templates = [
-  {title:'Daily To-Do & Focus Tracker', color:'', text:'Plan a day that feels doable.', items:['Top 3 priorities','Two 25-minute focus blocks','Distractions I noticed','One small win']},
-  {title:'Minimalist Presentation Deck', color:'blush', text:'A calm six-slide structure.', items:['Title','The question','What I found','One supporting example','What it means','Next step']},
-  {title:'2027 Digital Vision Board Kit', color:'peri', text:'Prompts for the year you want.', items:['One word for 2027','Learning goal','Health and rest','People I want time with','A place I want to see']}
+  {
+    id: 't1',
+    badge: 'Flagship Guide',
+    tagClass: 'blush',
+    title: 'Vision Board Blueprint & Action Guide',
+    summary: 'A structured visual board layout paired with tips on choosing images, setting checkpoints, and backing goals with habits.',
+    previewNote: '6-bucket layout + step-by-step execution playbook',
+    guideHtml: `
+      <p><strong>Core rule:</strong> A vision board isn't magic on its own—it's a visual cue for the decisions you make on ordinary days.</p>
+      <h3>1. Build the Board (Step by Step)</h3>
+      <ul>
+        <li><strong>Pick 6 buckets max:</strong> Academic/Career, Strength & Energy, Style & Environment, Money, Relationships, and Daily Rituals.</li>
+        <li><strong>Choose "behavior photos," not just outcomes:</strong> Pair a goal image with a scene of the work (studying, lifting, cooking, saving).</li>
+        <li><strong>Cap each bucket at 2–3 images:</strong> Too many photos dilutes focus.</li>
+        <li><strong>Put it in your line of sight:</strong> Wallpaper, lock screen, or pinboard where you check in weekly.</li>
+      </ul>
+      <h3>2. Turn Pictures Into Progress</h3>
+      <ul>
+        <li><strong>Attach 1 weekly habit per bucket:</strong> If it has no recurring action, it stays a wish.</li>
+        <li><strong>Set 90-day milestones:</strong> Break a 12-month board into three 3-month checkpoints so you can course-correct early.</li>
+        <li><strong>Keep a "low-battery" version:</strong> Decide what counts as a win on exhausted or exam-heavy weeks.</li>
+        <li><strong>Monthly 10-minute audit:</strong> Remove anything you only picked out of FOMO; keep what still pulls you forward.</li>
+      </ul>
+    `
+  },
+  {
+    id: 't2',
+    badge: 'Visual Poster',
+    tagClass: 'butter',
+    title: 'The Reset Era Poster (No To-Do Grid)',
+    summary: 'Warm editorial mood-board frame focused on identity, energy, and atmosphere rather than daily task checkboxes.',
+    previewNote: 'Print-ready poster framing',
+    guideHtml: `
+      <p>Use this framing when you want a calm aesthetic anchor without feeling nagged by unfinished chores.</p>
+      <ul>
+        <li><strong>Header prompt:</strong> Write one sentence describing how you want your next season to feel.</li>
+        <li><strong>Center frames:</strong> Drop in high-contrast reference photos (spaces, outfits, travel, craft).</li>
+        <li><strong>Footer note:</strong> One boundary you're protecting this month.</li>
+      </ul>
+    `
+  },
+  {
+    id: 't3',
+    badge: 'Mood & Reset',
+    tagClass: 'peri',
+    title: 'Quarterly Glow-Up & Identity Map',
+    summary: 'Compare <em>Current Baseline</em> vs. <em>Next-Quarter Standard</em> across routines, spaces, and skills.',
+    previewNote: 'Before/after visual comparison layout',
+    guideHtml: `
+      <p>Instead of vague resolutions, map the concrete shift from where you are to your next level.</p>
+      <ul>
+        <li><strong>Environment shift:</strong> One thing to clear out and one thing to upgrade.</li>
+        <li><strong>Skill shift:</strong> One project or exam habit to master over 12 weeks.</li>
+        <li><strong>Energy shift:</strong> Sleep, movement, and recovery anchors that protect consistency.</li>
+      </ul>
+    `
+  }
 ];
-$('#templateGrid').innerHTML = templates.map((t,i) => `
-  <article class="card"><span class="tag ${t.color}">Free</span><h3>${t.title}</h3><p>${t.text}</p>
-    <div class="tags"><button class="btn" data-download="${i}">Free Download</button><button class="btn alt" data-preview="${i}">Preview</button></div>
-  </article>`).join('');
 
-$('#templateGrid').onclick = e => {
-  const {download, preview} = e.target.dataset;
-  if (preview !== undefined) {
-    const t = templates[preview];
-    openModal(t.title, '<ul>' + t.items.map(x => `<li>${x}</li>`).join('') + '</ul>');
-  }
-  if (download !== undefined) { // creates a simple text file in the browser
-    const t = templates[download], a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([t.title + '\n\n' + t.items.map(x => '[ ] ' + x + ':\n').join('\n')], {type:'text/plain'}));
-    a.download = t.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase() + '.txt';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
-};
+const templateGrid = document.querySelector('#templateGrid');
+if (templateGrid) {
+  templateGrid.innerHTML = templates.map(t => `
+    <article class="card">
+      <span class="tag ${t.tagClass}">${t.badge}</span>
+      <h3>${t.title}</h3>
+      <p>${t.summary}</p>
+      <div class="tags">
+        <span class="tag butter">${t.previewNote}</span>
+      </div>
+      <button class="btn alt" data-template="${t.id}">Open Guide & Tips</button>
+    </article>
+  `).join('');
+
+  templateGrid.querySelectorAll('[data-template]').forEach(btn => {
+    btn.onclick = () => {
+      const tpl = templates.find(item => item.id === btn.dataset.template);
+      if (tpl && typeof openModal === 'function') {
+        openModal(tpl.title, tpl.guideHtml);
+      }
+    };
+  });
+}
+
 </script>
 </body>
 </html>
