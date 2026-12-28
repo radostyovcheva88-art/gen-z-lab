@@ -177,6 +177,13 @@ footer a{color:var(--ink);margin-right:18px}
 <section class="wrap" id="recipes">
   <h2>High-Protein Meals</h2>
   <p class="lead">Quick, zero-fuss meals to actually hit the numbers you just calculated.</p>
+  <div id="macroTracker" class="card" style="margin-bottom:20px; display:none; padding:16px 20px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <span id="trackerText" style="font-size:0.95rem;"></span>
+    <button class="btn alt" id="resetTracker" style="padding:6px 14px; font-size:0.85rem;">Reset Day</button>
+  </div>
+</div>
+
   <div class="grid" id="recipeGrid"></div>
 </section>
 
@@ -280,6 +287,7 @@ document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => {
 });
 
 /* ----- High-Protein Recipes ----- */
+/* ----- High-Protein Recipes ----- */
 const recipes = [
   {
     id: 'r1',
@@ -310,8 +318,60 @@ const recipes = [
     carbs: 15,
     fat: 4,
     details: `<p><strong>Prep:</strong> 3 min · <strong>Macros:</strong> ~240 kcal | 33g P | 15g C | 4g F</p><h3>Ingredients</h3><ul><li>1 scoop whey protein</li><li>300ml low-fat milk</li><li>Ice cubes (optional)</li></ul><h3>Steps</h3><ul><li>Pour the milk into your shaker first, add the whey protein, and shake for 20 seconds until completely smooth.</li></ul>`
+  },
+  {
+    id: 'r4',
+    name: 'Greek Yogurt Berry Bowl',
+    time: '5 min',
+    kcal: 310,
+    protein: 30,
+    carbs: 32,
+    fat: 6,
+    details: `<p><strong>Prep:</strong> 5 min · <strong>Macros:</strong> ~310 kcal | 30g P | 32g C | 6g F</p><h3>Ingredients</h3><ul><li>200g 0%–2% Greek yogurt or skyr</li><li>1/2 scoop vanilla whey protein</li><li>Handful of berries</li><li>20g granola or oats for crunch</li></ul><h3>Steps</h3><ul><li>Stir the whey into the yogurt until glossy and thick.</li><li>Top with berries and granola.</li></ul>`
+  },
+  {
+    id: 'r5',
+    name: 'Scrambled Eggs & Cottage Cheese Toast',
+    time: '8 min',
+    kcal: 390,
+    protein: 29,
+    carbs: 28,
+    fat: 17,
+    details: `<p><strong>Prep:</strong> 8 min · <strong>Macros:</strong> ~390 kcal | 29g P | 28g C | 17g F</p><h3>Ingredients</h3><ul><li>2 whole eggs + 100g cottage cheese</li><li>2 slices sourdough or whole-grain toast</li><li>Pinch of salt, pepper, and chili flakes</li></ul><h3>Steps</h3><ul><li>Whisk the eggs and cottage cheese together and cook softly over low heat.</li><li>Pile onto warm toast and finish with chili flakes.</li></ul>`
+  },
+  {
+    id: 'r6',
+    name: '5-Min Tuna & Feta Salad Bowl',
+    time: '5 min',
+    kcal: 360,
+    protein: 38,
+    carbs: 14,
+    fat: 16,
+    details: `<p><strong>Prep:</strong> 5 min · <strong>Macros:</strong> ~360 kcal | 38g P | 14g C | 16g F</p><h3>Ingredients</h3><ul><li>1 can tuna in water, drained</li><li>30g feta cheese</li><li>Cucumber, cherry tomatoes, red onion</li><li>Lemon juice, salt, pepper</li></ul><h3>Steps</h3><ul><li>Chop the veggies into a bowl, flake the tuna on top, crumble the feta, and dress with lemon juice.</li></ul>`
   }
 ];
+
+let loggedKcal = 0;
+let loggedProtein = 0;
+
+function updateTracker() {
+  const bar = $('#macroTracker');
+  if (loggedKcal === 0) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'block';
+  const targetKcal = parseInt($('#kcal').textContent, 10);
+  const targetP = parseInt($('#protein').textContent, 10);
+
+  if (!isNaN(targetKcal) && !isNaN(targetP)) {
+    const kcalLeft = targetKcal - loggedKcal;
+    const pLeft = targetP - loggedProtein;
+    $('#trackerText').innerHTML = `<strong>Logged today:</strong> ${loggedKcal} kcal / ${loggedProtein}g P · <strong>Left:</strong> ${kcalLeft > 0 ? kcalLeft : 0} kcal, ${pLeft > 0 ? pLeft : 0}g P`;
+  } else {
+    $('#trackerText').innerHTML = `<strong>Logged today:</strong> ${loggedKcal} kcal · ${loggedProtein}g protein <em>(run the calculator above to see what's left!)</em>`;
+  }
+}
 
 $('#recipeGrid').innerHTML = recipes.map(r => `
   <article class="card">
@@ -321,7 +381,10 @@ $('#recipeGrid').innerHTML = recipes.map(r => `
       <span class="tag peri">${r.protein}g protein</span>
       <span class="tag blush">${r.kcal} kcal</span>
     </div>
-    <button class="btn alt" data-recipe="${r.id}">Read Recipe</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn alt" data-recipe="${r.id}">Read Recipe</button>
+      <button class="btn" data-add-recipe="${r.id}" style="padding:8px 14px; font-size:0.85rem;">+ Add to Day</button>
+    </div>
   </article>
 `).join('');
 
@@ -329,6 +392,20 @@ document.querySelectorAll('[data-recipe]').forEach(b => b.onclick = () => {
   const rec = recipes.find(r => r.id === b.dataset.recipe);
   openModal(rec.name, rec.details);
 });
+
+document.querySelectorAll('[data-add-recipe]').forEach(b => b.onclick = () => {
+  const rec = recipes.find(r => r.id === b.dataset.addRecipe);
+  loggedKcal += rec.kcal;
+  loggedProtein += rec.protein;
+  updateTracker();
+});
+
+$('#resetTracker').onclick = () => {
+  loggedKcal = 0;
+  loggedProtein = 0;
+  updateTracker();
+};
+
 
 /* ----- Macros: Mifflin-St Jeor ----- */
 $('#calcForm').onsubmit = e => {
