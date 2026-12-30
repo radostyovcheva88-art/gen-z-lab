@@ -190,8 +190,8 @@ footer a{color:var(--ink);margin-right:18px}
 
   <!-- ===== Templates & Vision Boards ===== -->
 <section class="wrap" id="templates">
-  <h2>Templates & Vision Boards</h2>
-  <p class="lead">Visual boards to save or print—plus a practical guide to actually turning them into results.</p>
+  <h2>Reset Guides</h2>
+  <p class="lead">Practical playbooks for building direction, clearing your head, and resetting your week.</p>
 
   <div class="grid" id="templateGrid"></div>
 </section>
@@ -256,6 +256,8 @@ const articles = {
 
   a2: `<p>That mid-afternoon crash usually isn't a lack of discipline—it's biology stacking on top of your morning.</p><h3>What's Actually Happening</h3><ul><li><strong>Circadian dip:</strong> Your body naturally lowers alertness in the early afternoon, even on a good day.</li><li><strong>Caffeine + blood sugar lag:</strong> A heavy lunch or skipped water makes the drop feel twice as loud.</li></ul><h3>A 10-Minute Reset</h3><ul><li><strong>Step away from screens:</strong> Walk for 5 minutes or get some daylight instead of forcing another tab.</li><li><strong>Refuel lightly:</strong> Protein, fiber, and water beat a second panic coffee.</li></ul>`,
   a3: `<p>Motivation comes and goes, so the real trick to a study routine isn't willpower—it's making the start ridiculously easy.</p><h3>Build the Cue First</h3><ul><li><strong>Pair it with an existing habit:</strong> "Right after I grab my water/coffee, I open my notes and do 10 minutes."</li><li><strong>Lower the starting friction:</strong> Put your laptop and notebook out before you sit down so you don't waste energy deciding where to begin.</li></ul><h3>Keep It Sustainable</h3><ul><li><strong>Set a tiny floor:</strong> Promise yourself 10–15 focused minutes. Once you start, momentum usually carries you further—and if it doesn't, you still kept the streak alive.</li><li><strong>Track wins, not perfection:</strong> Missing one day is normal; skipping twice is where habits break.</li></ul><p>Consistency beats 4-hour panic sessions every single time.</p>`,
+  a4: `<p><strong>Why motivation fails:</strong> Motivation only shows up when you're rested and inspired. Consistency comes from making the right choice the easiest choice on ordinary days.</p><h3>1. Design Your Environment First</h3><ul><li><strong>Lower friction for good habits:</strong> Lay out gym clothes, open your study tab the night before, and keep protein staples visible.</li><li><strong>Add friction to distractions:</strong> Keep your phone in another room or log out of scroll apps during focus blocks.</li></ul><h3>2. The 2-Day Rule</h3><ul><li>Missing once is life; missing twice starts a new habit. On exhausted days, do a <strong>minimum version</strong> (10-minute stretch, 15 minutes of reading, one clean meal) just to keep the streak alive.</li></ul><h3>3. Pair New Habits With Existing Cues</h3><ul><li>Use <em>"After I ___, I will ___"</em> so you don't waste willpower deciding when to start.</li></ul>`,
+  a5: `<p><strong>The trap:</strong> Studying for 4 hours while checking your phone every 6 minutes leaves you exhausted with very little retained.</p><h3>1. Fight Attention Residue</h3><ul><li>Every quick glance at a notification pulls part of your focus away for minutes afterward. Put your phone face down in a bag or out of reach before starting a block.</li></ul><h3>2. Run 90-Minute Focus Sprints</h3><ul><li>Pick <strong>one</strong> clear output before you start (not "study math"—instead, "finish 8 derivatives problems").</li><li>Work uninterrupted for 50–90 minutes, then take a real 10–15 minute break (walk, water, stretch—no doomscrolling).</li></ul><h3>3. End With a Bookmark</h3><ul><li>Before closing your laptop, write down the exact next line or problem you'll start with tomorrow so you skip the 10-minute warm-up paralysis.</li></ul>`,
 
 };
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () =>
@@ -478,22 +480,30 @@ const templates = [
     `
   },
 
-  {
+    {
     id: 't3',
-    badge: 'Mood & Reset',
+    badge: 'Weekly Reset',
     tagClass: 'peri',
-    title: 'Quarterly Glow-Up & Identity Map',
-    summary: 'Compare <em>Current Baseline</em> vs. <em>Next-Quarter Standard</em> across routines, spaces, and skills.',
-    previewNote: 'Before/after visual comparison layout',
+    title: 'The Sunday Reset & Energy Audit',
+    summary: 'Close out a messy week and set up Monday in 45 minutes—without turning your weekend into a giant chore list.',
+    previewNote: '45-min reset + energy audit',
     guideHtml: `
-      <p>Instead of vague resolutions, map the concrete shift from where you are to your next level.</p>
+      <p><strong>Core rule:</strong> A good reset lowers Monday's friction—it isn't about deep-cleaning your whole life every Sunday.</p>
+      <h3>1. The 45-Minute Physical & Digital Reset</h3>
       <ul>
-        <li><strong>Environment shift:</strong> One thing to clear out and one thing to upgrade.</li>
-        <li><strong>Skill shift:</strong> One project or exam habit to master over 12 weeks.</li>
-        <li><strong>Energy shift:</strong> Sleep, movement, and recovery anchors that protect consistency.</li>
+        <li><strong>15 min — Space reset:</strong> Clear your desk, swap sheets or laundry if needed, and put everything back where it belongs so Monday starts calm.</li>
+        <li><strong>15 min — Fuel & bags:</strong> Check groceries/high-protein staples, pack what you need for the morning, and charge your devices.</li>
+        <li><strong>15 min — Digital clear-out:</strong> Close leftover browser tabs, clear screenshots, and check your calendar for the week ahead.</li>
+      </ul>
+      <h3>2. The 5-Minute Energy Audit</h3>
+      <ul>
+        <li><strong>What gave you energy this week?</strong> Do more of one small thing like that next week.</li>
+        <li><strong>What drained you for no good reason?</strong> Cut, mute, or simplify one source of friction.</li>
+        <li><strong>Pick 3 realistic anchors:</strong> Choose your top 3 non-negotiables for Monday–Friday (e.g., gym days, study blocks, bedtime).</li>
       </ul>
     `
   }
+
 ];
 
 const templateGrid = document.querySelector('#templateGrid');
