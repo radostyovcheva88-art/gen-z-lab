@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gen Z Lab | Soft life, sharp mind.</title>
 <meta name="description" content="Focus and habit articles, reset guides, a macros calculator, high-protein recipes and chill study spots in Sofia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gen Z Lab">
+<meta property="og:title" content="Soft life, sharp mind.">
+<meta property="og:description" content="Honest reads on focus and habits, easy high-protein meals, and the chillest places to study in Sofia.">
+<meta property="og:url" content="https://radostyovcheva88-art.github.io/gen-z-lab/">
+<meta property="og:image" content="https://radostyovcheva88-art.github.io/gen-z-lab/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A window sill with coffee, books and a sleeping phone, looking over Sofia and Vitosha at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="icon" id="tabIcon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
@@ -150,7 +163,14 @@ select{appearance:none;padding-right:38px;text-overflow:ellipsis;background-imag
 .recipe .actions{margin-top:auto;align-items:center;gap:20px}
 .recipe .btn{padding:9px 18px}
 #macroTracker{position:sticky;top:80px;z-index:5;background:var(--paper);border-radius:22px;padding:12px 14px 12px 22px;margin-bottom:28px;box-shadow:0 8px 28px rgba(74,63,53,.16)}
-#macroTracker>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.day{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.day .btn{padding:6px 16px}
+#dayList{list-style:none;margin:10px 0 4px;max-height:46vh;overflow:auto}
+#dayList li{display:grid;grid-template-columns:1fr auto auto;gap:8px 20px;align-items:center;padding:10px 8px 10px 0;border-top:1px solid var(--linen);line-height:1.45}
+.count{display:flex;align-items:center;gap:4px}
+.count b{min-width:26px;text-align:center}
+.count button{width:38px;height:38px;border:0;border-radius:50%;background:var(--butter);color:var(--ink);font:600 1.2rem/1 "DM Sans",sans-serif;cursor:pointer}
+.count button:hover{background:var(--butter-d)}
 
 /* ===== Reset guides ===== */
 #templates{padding-top:clamp(24px,4vw,48px)}
@@ -164,20 +184,26 @@ select{appearance:none;padding-right:38px;text-overflow:ellipsis;background-imag
 /* ===== Reading window ===== */
 dialog{margin:auto;width:min(680px,100% - 24px);max-height:88vh;border:0;border-radius:28px;background:var(--paper);color:var(--ink);padding:0 clamp(22px,5vw,48px) 40px}
 dialog::backdrop{background:rgba(74,63,53,.5)}
-.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:var(--paper);padding:30px 0 14px}
-.bar h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.12}
-.bar .btn{flex:none;padding:8px 18px}
+#close{position:sticky;top:18px;float:right;margin:28px 0 10px 18px;padding:8px 18px;box-shadow:0 0 0 7px var(--paper)}
+#modalTitle{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.12;padding:30px 0 10px}
 #modalBody h3{margin:30px 0 8px}
 #modalBody p,#modalBody ul{margin:12px 0}
 #modalBody ul{padding-left:20px}
 #modalBody li{margin:8px 0}
 #modalBody li::marker{color:var(--blush-d)}
+.time{color:var(--taupe)}
+.try{background:var(--butter);border-radius:22px;padding:22px 24px;margin:32px 0 24px}
+#modalBody .try h3{margin:0 0 6px}
+#modalBody .try p{margin:0}
+.sources{font-size:.9rem;color:var(--taupe)}
+.sources a{color:inherit;text-underline-offset:3px}
 
 /* ===== Footer ===== */
 footer{background:var(--sage);--curve:40% 60%;padding-bottom:48px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
 footer .brand{font-size:2rem}
 footer a{color:var(--ink);margin-right:18px;text-underline-offset:5px}
+footer .link{font-weight:400;font-size:1rem}
 
 /* ===== Smaller screens ===== */
 @media(max-width:900px){
@@ -193,6 +219,7 @@ footer a{color:var(--ink);margin-right:18px;text-underline-offset:5px}
   .links a{display:block;padding:11px 0}
   .calc{grid-template-columns:1fr}
 }
+@media(max-width:560px){#dayList li{grid-template-columns:1fr auto}#dayList .link{grid-row:2;grid-column:1}}
 @media(max-width:640px){
   .hero{grid-template-columns:1fr}
   h1{font-size:clamp(3rem,18.6vw,7rem)}
@@ -278,7 +305,7 @@ footer a{color:var(--ink);margin-right:18px;text-underline-offset:5px}
           <article class="row"><h3>Why Your Brain Feels Fried at 2 PM</h3><span class="tag blush">Science</span><p class="muted">Your body clock has a say in your afternoon slump.</p><button class="link" data-open="a2">Read article</button></article>
           <article class="row"><h3>Building a Study Routine You Won’t Quit in 3 Days</h3><span class="tag butter">Habits</span><p class="muted">Start so small it feels almost silly.</p><button class="link" data-open="a3">Read article</button></article>
           <article class="row"><h3>The Habit &amp; Consistency Blueprint</h3><span class="tag butter">Habits</span><p class="muted">How to keep your routines alive on low-energy, exam-heavy weeks using friction rules and the 2-day rule.</p><button class="link" data-open="a4">Read article</button></article>
-          <article class="row"><h3>The Deep Focus &amp; Study Reset</h3><span class="tag">Study &amp; Focus</span><p class="muted">How attention actually works—plus 90-minute focus sprints and phone boundaries that cut burnout.</p><button class="link" data-open="a5">Read article</button></article>
+          <article class="row"><h3>The Deep Focus &amp; Study Reset</h3><span class="tag">Study &amp; Focus</span><p class="muted">How attention actually works, plus focus blocks and phone boundaries you can really keep.</p><button class="link" data-open="a5">Read article</button></article>
         </div>
       </div>
     </div>
@@ -342,11 +369,12 @@ footer a{color:var(--ink);margin-right:18px;text-underline-offset:5px}
     <div class="wrap">
       <h2>High-Protein Meals</h2>
       <p class="lead">Quick, zero-fuss meals to actually hit the numbers you just calculated.</p>
-      <div id="macroTracker" role="status" style="display:none">
-        <div>
-          <span id="trackerText"></span>
-          <button class="btn alt" id="resetTracker" style="padding:6px 16px">Reset Day</button>
+      <div id="macroTracker" hidden>
+        <div class="day">
+          <span id="trackerText" role="status"></span>
+          <span class="actions"><button class="btn" id="editDay" aria-expanded="false" aria-controls="dayList">Edit</button><button class="btn alt" id="resetTracker">Reset day</button></span>
         </div>
+        <ul id="dayList" hidden></ul>
       </div>
       <div class="recipes" id="recipeGrid"></div>
     </div>
@@ -367,13 +395,15 @@ footer a{color:var(--ink);margin-right:18px;text-underline-offset:5px}
     <div><span class="brand">Gen Z Lab</span><p>Built in Sofia, Bulgaria</p></div>
     <!-- Replace # with your profile links -->
     <div><a href="#" data-soon>TikTok</a><a href="#" data-soon>Instagram</a><a href="#" data-soon>YouTube</a></div>
+    <p><button class="link" id="aboutLink">About us</button></p>
     <p>© 2027 Gen Z Lab</p>
   </div>
 </footer>
 
 <!-- Shared reading window for articles, recipes and guides -->
 <dialog id="modal" aria-labelledby="modalTitle">
-  <div class="bar"><h2 id="modalTitle"></h2><button class="btn" id="close">Close</button></div>
+  <button class="btn" id="close">Close</button>
+  <h2 id="modalTitle"></h2>
   <div id="modalBody"></div>
 </dialog>
 
@@ -396,35 +426,180 @@ modal.onclick = e => { if (e.target === modal) { // click on backdrop closes
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
 }};
 
-/* ----- Articles ----- */
+/* ----- Articles: edit the text between the backticks. "sources" makes the link list at the end ----- */
+const sources = list => `<p class="sources"><strong>Where this comes from:</strong> ${list.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(', ')}</p>`;
 const articles = {
-    a1: `
-    <p>Let’s be honest: the internet loves turning normal human habits into extreme 7-day challenges. If you’ve ever seen someone say you need to sit in a dark room staring at a wall with zero music, zero coffee, and zero human contact to "reset your brain"—you can relax. You don’t need to become a monk to fix your attention span.</p>
-    <h3>Why Your Brain Feels "Fried" Right Now</h3>
-    <p>Dopamine isn’t the "pleasure" chemical people think it is—it’s the <strong>anticipation and motivation</strong> chemical. Apps like TikTok, Reels, and constant notifications hand your brain rapid-fire novelty with zero effort. After an hour of scrolling, normal stuff like reading a chapter, studying, or even watching a full movie feels painfully slow by comparison.</p>
-    <h3>What’s Just Hype</h3>
+  a1: `
+    <p>You’ve seen the video. Someone sits in an empty room for 24 hours with no phone, no music, no coffee and no talking, then walks out claiming a brand-new brain. You tried it once and lasted until lunch.</p>
+    <p>Good news: you didn’t fail. The challenge is built on a misunderstanding.</p>
+    <h3>You can’t detox from dopamine</h3>
+    <p>Dopamine is a chemical your brain makes all day long. It helps you move, learn and get off the sofa. You can’t use it all up by watching Reels, and you can’t refill it by staring at a wall. Harvard Health calls the extreme version a “maladaptive fad.”</p>
+    <p>The funny part? Cameron Sepah, the psychologist who made the idea famous, never meant it literally. His version was about taking breaks from the specific habits that mess with your life. The internet kept the name and lost the instructions.</p>
+    <h3>So why is everything boring after scrolling?</h3>
+    <p>Dopamine is less about pleasure and more about wanting. It loves the feeling of “ooh, what’s next?” A feed is a what’s-next machine, because every swipe might be the good one. A textbook has a much more predictable plot. After an hour of surprises, normal life feels slow.</p>
+    <p>That’s a habit, and habits can change. No empty room needed.</p>
+    <h3>What the research says</h3>
+    <p>In a 2025 study, people blocked the internet on their phones for two weeks. Calls, texts and laptops still worked. Average screen time fell from 5 hours 14 minutes a day to 2 hours 41, and on average people’s mood, mental health and focus all got better.</p>
+    <p>Now the honest bit: most people couldn’t keep it up. Out of 467 who signed up, only 119 left the block on for at least 10 days. So if going cold turkey never works for you, you’re extremely normal.</p>
+    <h3>The cozy version</h3>
     <ul>
-      <li><strong>Quitting everything fun at once:</strong> Cutting off music, coffee, and friends usually just makes you bored and stressed—and you end up binge-scrolling twice as hard the next day.</li>
-      <li><strong>"Zero dopamine" forever:</strong> You literally need dopamine to get out of bed and care about your goals. The problem isn't dopamine itself; it’s <em>cheap, effortless</em> dopamine.</li>
+      <li><strong>Pick one app, not your whole life.</strong> Choose the one you open without deciding to.</li>
+      <li><strong>Protect the first 30 minutes.</strong> Charge your phone across the room and let your brain wake up before the algorithm does.</li>
+      <li><strong>Make it annoying.</strong> Log out, move the icon, turn the screen grey. A few extra seconds are enough to notice what you’re doing.</li>
+      <li><strong>Swap it, don’t just stop.</strong> Leave a book, a sketchpad or a playlist where your phone used to be. Empty time pulls you straight back.</li>
+      <li><strong>Keep the good stuff.</strong> Music, coffee and your friends were never the problem.</li>
     </ul>
-    <h3>What Actually Works (The Cozy Reset)</h3>
+    <h3>A soft 7-day plan</h3>
     <ul>
-      <li><strong>Delay the first scroll by 30 minutes.</strong> Don't grab your phone the second your eyes open. Drink water, stretch, make breakfast—let your brain wake up at its own speed.</li>
-      <li><strong>Swap one "high-speed" habit for a "slow" one.</strong> Instead of scrolling between classes or gym sets, listen to a playlist, read a few pages, or just stare out the window for 5 minutes.</li>
-      <li><strong>Create friction on the apps that eat your time.</strong> Hide the icon off your home screen, use Screen Time limits, or log out after you're done.</li>
-      <li><strong>Reward yourself <em>after</em> the boring thing.</strong> Study for 40 minutes, <em>then</em> grab your coffee or watch a video.</li>
+      <li><strong>Days 1 and 2:</strong> just watch. Notice when you reach for your phone and what you were feeling. Bored? Tired? Avoiding an email?</li>
+      <li><strong>Days 3 and 4:</strong> log out of your one app and turn off its notifications.</li>
+      <li><strong>Day 5:</strong> have one meal and one walk without your phone. Yes, the walk will feel weird for four minutes.</li>
+      <li><strong>Day 6:</strong> do something slow on purpose. Cook, draw, read, see a friend.</li>
+      <li><strong>Day 7:</strong> look at your screen time again and decide what you want to keep. You’re allowed to keep the fun parts.</li>
     </ul>
-    <p>You don’t need a dramatic life overhaul—just a few small boundaries so <em>you</em> get to decide where your focus goes, not an algorithm.</p>
-  `,
+    <p>And if scrolling is how you get through something heavier, that’s worth telling someone you trust, or a professional. You don’t need to fix it with an app timer.</p>
+    <div class="try"><h3>Try this today</h3><p>Open your screen time and find the app that surprises you most. Log out of it until tomorrow morning. That’s the whole challenge.</p></div>
+    ${sources([['Harvard Health on dopamine fasting', 'https://www.health.harvard.edu/blog/dopamine-fasting-misunderstanding-science-spawns-a-maladaptive-fad-2020022618917'], ['National Geographic on what dopamine does', 'https://www.nationalgeographic.com/science/article/science-behind-dopamine-function'], ['the two-week phone study in PNAS Nexus', 'https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017'], ['its short summary', 'https://www.eurekalert.org/news-releases/1073052']])}`,
 
-  a2: `<p>That mid-afternoon crash usually isn't a lack of discipline—it's biology stacking on top of your morning.</p><h3>What's Actually Happening</h3><ul><li><strong>Circadian dip:</strong> Your body naturally lowers alertness in the early afternoon, even on a good day.</li><li><strong>Caffeine + blood sugar lag:</strong> A heavy lunch or skipped water makes the drop feel twice as loud.</li></ul><h3>A 10-Minute Reset</h3><ul><li><strong>Step away from screens:</strong> Walk for 5 minutes or get some daylight instead of forcing another tab.</li><li><strong>Refuel lightly:</strong> Protein, fiber, and water beat a second panic coffee.</li></ul>`,
-  a3: `<p>Motivation comes and goes, so the real trick to a study routine isn't willpower—it's making the start ridiculously easy.</p><h3>Build the Cue First</h3><ul><li><strong>Pair it with an existing habit:</strong> "Right after I grab my water/coffee, I open my notes and do 10 minutes."</li><li><strong>Lower the starting friction:</strong> Put your laptop and notebook out before you sit down so you don't waste energy deciding where to begin.</li></ul><h3>Keep It Sustainable</h3><ul><li><strong>Set a tiny floor:</strong> Promise yourself 10–15 focused minutes. Once you start, momentum usually carries you further—and if it doesn't, you still kept the streak alive.</li><li><strong>Track wins, not perfection:</strong> Missing one day is normal; skipping twice is where habits break.</li></ul><p>Consistency beats 4-hour panic sessions every single time.</p>`,
-  a4: `<p><strong>Why motivation fails:</strong> Motivation only shows up when you're rested and inspired. Consistency comes from making the right choice the easiest choice on ordinary days.</p><h3>1. Design Your Environment First</h3><ul><li><strong>Lower friction for good habits:</strong> Lay out gym clothes, open your study tab the night before, and keep protein staples visible.</li><li><strong>Add friction to distractions:</strong> Keep your phone in another room or log out of scroll apps during focus blocks.</li></ul><h3>2. The 2-Day Rule</h3><ul><li>Missing once is life; missing twice starts a new habit. On exhausted days, do a <strong>minimum version</strong> (10-minute stretch, 15 minutes of reading, one clean meal) just to keep the streak alive.</li></ul><h3>3. Pair New Habits With Existing Cues</h3><ul><li>Use <em>"After I ___, I will ___"</em> so you don't waste willpower deciding when to start.</li></ul>`,
-  a5: `<p><strong>The trap:</strong> Studying for 4 hours while checking your phone every 6 minutes leaves you exhausted with very little retained.</p><h3>1. Fight Attention Residue</h3><ul><li>Every quick glance at a notification pulls part of your focus away for minutes afterward. Put your phone face down in a bag or out of reach before starting a block.</li></ul><h3>2. Run 90-Minute Focus Sprints</h3><ul><li>Pick <strong>one</strong> clear output before you start (not "study math"—instead, "finish 8 derivatives problems").</li><li>Work uninterrupted for 50–90 minutes, then take a real 10–15 minute break (walk, water, stretch—no doomscrolling).</li></ul><h3>3. End With a Bookmark</h3><ul><li>Before closing your laptop, write down the exact next line or problem you'll start with tomorrow so you skip the 10-minute warm-up paralysis.</li></ul>`,
+  a2: `
+    <p>It’s 14:07. You’ve read the same sentence four times. Your coffee did nothing. Someone in the group chat says “let’s just go home.”</p>
+    <p>Before you call yourself lazy, meet the post-lunch dip. It’s real, and its name is slightly wrong.</p>
+    <h3>It’s not (only) the lunch</h3>
+    <p>Your body runs on a daily clock, and that clock has a small sleepy patch in the early afternoon. Sleep researcher Timothy Monk looked at the evidence and found that the dip can show up even when people skip lunch and have no idea what time it is. A big plate of carbs can make it worse, but it didn’t start it.</p>
+    <p>A bad night makes it worse too. If you slept five hours, 2 PM is when the bill arrives.</p>
+    <h3>Why the third coffee backfires</h3>
+    <p>In one small study, people took 400 mg of caffeine, about two or three coffees, six hours before bed. They lost more than an hour of sleep, and most of them didn’t notice. So the coffee that saves your Tuesday afternoon can quietly ruin your Wednesday one.</p>
+    <p>An easy rule: count back at least six hours from when you want to be asleep. Bed at midnight means the last big coffee is before 18:00, and earlier if you’re sensitive to it.</p>
+    <h3>What to do instead</h3>
+    <ul>
+      <li><strong>Take the stairs.</strong> Ten minutes of easy stair walking made tired students feel more energetic than the caffeine in a can of cola. It was a small study of 18 women and the boost is short, but it’s free.</li>
+      <li><strong>Go outside.</strong> Daylight tells your body clock it’s still daytime. Walk around the block, look at a tree, come back.</li>
+      <li><strong>Save easy jobs for 2 PM.</strong> Reply to messages, tidy your notes, pack your bag. Do the hard thinking in the morning or once the dip has passed.</li>
+      <li><strong>Nap short.</strong> About 20 minutes with an alarm. Go much longer and you may wake up confused about what year it is.</li>
+      <li><strong>Eat a lunch with some protein in it.</strong> Our tuna and feta bowl takes five minutes, just saying.</li>
+    </ul>
+    <h3>A slump-proof afternoon</h3>
+    <ul>
+      <li><strong>12:30:</strong> lunch, away from your laptop. Crumbs in the keyboard are not a personality.</li>
+      <li><strong>13:15:</strong> ten minutes outside, or stairs if it’s raining.</li>
+      <li><strong>14:00:</strong> easy jobs only. This is what your inbox was made for.</li>
+      <li><strong>15:30:</strong> the hard thing. The dip is usually fading by now, so use it.</li>
+      <li><strong>17:30:</strong> last call for coffee, if you go to bed around midnight.</li>
+    </ul>
+    <p>Got a lecture at two that you can’t move? Sit near the front, take notes by hand and bring cold water. It’s hard to fall asleep when the professor can see you.</p>
+    <h3>When it’s more than a slump</h3>
+    <p>Everyone dips. But if you’re exhausted most of the day, most days, even when you sleep enough, talk to a doctor. That isn’t a productivity problem.</p>
+    <div class="try"><h3>Try this tomorrow</h3><p>At 14:00, before you open another tab or buy another coffee, walk up and down some stairs for ten minutes. See how 14:15 feels.</p></div>
+    ${sources([['Monk’s review of the post-lunch dip', 'https://pubmed.ncbi.nlm.nih.gov/15892914/'], ['a study on lunch size and sleepiness', 'https://pubmed.ncbi.nlm.nih.gov/22155490/'], ['the caffeine and sleep study', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807'], ['the stairs versus caffeine study', 'https://www.sciencedaily.com/releases/2017/04/170420094222.htm']])}`,
 
+  a3: `
+    <p>Day 1: new notebook, colour-coded plan, five hours of studying. Day 2: two hours. Day 3: “I’ll start properly on Monday.”</p>
+    <p>You’re not lazy. The plan was built for a version of you who never gets tired, and they don’t live here.</p>
+    <h3>Decide when and where, not just what</h3>
+    <p>“I’ll study more” is a wish. “When I get home and put my bag down, I’ll open my biology notes at the kitchen table” is a plan. Psychologists call these if-then plans, and a review of 94 tests found they really do help people follow through. You make the decision once, so tired-you doesn’t have to make it again.</p>
+    <h3>Start so small it’s embarrassing</h3>
+    <p>Ten minutes. One page. Three flashcards. In week one the only goal is to show up. If you feel like carrying on, great. If you don’t, you still did it.</p>
+    <p>This takes longer than TikTok says, by the way. In a well-known habit study it took people 66 days on average for something new to feel automatic, and anywhere from 18 to 254 days depending on the person. On day three it’s supposed to feel hard.</p>
+    <h3>Stop rereading, start quizzing</h3>
+    <p>This one hurts, because highlighting is so pretty. When researchers rated ten popular study techniques, highlighting and rereading landed in the bottom group. The two winners were testing yourself and spreading your study over several days.</p>
+    <ul>
+      <li>Close the book and write down everything you remember. Then check what you missed.</li>
+      <li>Turn every heading in your notes into a question.</li>
+      <li>Explain the topic out loud to a friend, your cat or a voice note.</li>
+      <li>Do 20 minutes on four days instead of 80 minutes on one.</li>
+    </ul>
+    <h3>A 25-minute routine to steal</h3>
+    <ul>
+      <li><strong>2 minutes:</strong> phone in another room, water on the desk, notes open.</li>
+      <li><strong>5 minutes:</strong> write what you remember from last time, without looking.</li>
+      <li><strong>15 minutes:</strong> one new thing. Just one.</li>
+      <li><strong>3 minutes:</strong> write three questions for tomorrow-you to answer.</li>
+    </ul>
+    <p>Do that four times a week and you’ll beat the five-hour panic session, with much better hair.</p>
+    <h3>Okay, but the exam is in three days</h3>
+    <p>No judgement. Here’s the emergency version:</p>
+    <ul>
+      <li><strong>Day 1:</strong> do an old exam or a practice test first, before you feel ready. It shows you exactly what you don’t know.</li>
+      <li><strong>Day 2:</strong> study only the things you got wrong, then quiz yourself on them again in the evening.</li>
+      <li><strong>Day 3:</strong> one more practice test, a quick look at the weak spots, and an early night. Sleep is part of studying.</li>
+    </ul>
+    <h3>When you fall off</h3>
+    <p>You will, because life. Don’t catch up on everything you missed. Go back to the ten-minute version the next day and act like nothing happened. The routine is still yours.</p>
+    <div class="try"><h3>Try this today</h3><p>Finish this sentence and send it to a friend: “When I ___, I’ll study ___ at ___ for ten minutes.”</p></div>
+    ${sources([['the review of if-then plans', 'https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f'], ['Dr Pippa Lally on how long habits take', 'https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally'], ['the study techniques report', 'https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html']])}`,
+
+  a4: `
+    <p>Motivation is a fun guest and a terrible roommate. It turns up on 1 January with a new water bottle and vanishes by the first exam week.</p>
+    <p>So don’t build your life around it. Make the good choice the easy one, and you’ll need a lot less of it.</p>
+    <h3>Forget the 21 days</h3>
+    <p>The famous 21-day rule started with a plastic surgeon who noticed how long patients needed to get used to their new faces. It was never about going to the gym. When researchers in London followed 96 people building a new habit, it took 66 days on average, and up to 254 for some.</p>
+    <p>If you’re in week five and it still takes effort, nothing is wrong with you. You’re in the middle.</p>
+    <h3>The 2-day rule</h3>
+    <p>Missing one day is life. Just try not to miss two in a row. In that same study, skipping a single day made no real difference to the habit. The danger is the voice that says “well, I ruined it anyway.” The 2-day rule gives you an answer for it.</p>
+    <h3>Change your room, not your personality</h3>
+    <ul>
+      <li><strong>Want more of it? Put it in the way.</strong> Book on the pillow, gym clothes on the chair, water bottle on the desk.</li>
+      <li><strong>Want less of it? Add steps.</strong> Log out, put it in a drawer, leave it in another room.</li>
+      <li><strong>Glue it to something you already do.</strong> “After I make my coffee, I’ll write three lines in my journal.”</li>
+    </ul>
+    <h3>Pair it with something you love</h3>
+    <p>Behavioural scientist Katy Milkman had a problem: she skipped the gym but couldn’t stop reading page-turners. So she only let herself listen to those books while working out, and started going five days a week. When she tested the idea on others, it raised their chances of a weekly workout by 10 to 14 percent.</p>
+    <p>Your version could be a favourite podcast that only plays on walks, or the fancy coffee that only happens with your notes open.</p>
+    <h3>Be nice about it</h3>
+    <p>Being hard on yourself feels productive, but it isn’t. In one experiment, students who had just failed a tough test were encouraged to go easy on themselves, and they studied longer for the next one. Talk to yourself like you’d talk to your best friend.</p>
+    <h3>Give every habit a low-battery mode</h3>
+    <ul>
+      <li><strong>45-minute workout:</strong> ten minutes of stretching.</li>
+      <li><strong>20 pages:</strong> one page.</li>
+      <li><strong>Two hours of studying:</strong> a ten-minute quiz.</li>
+      <li><strong>Cooking a proper dinner:</strong> eggs on toast. Still dinner.</li>
+    </ul>
+    <h3>After a really bad week</h3>
+    <p>Some weeks the habit doesn’t bend, it just disappears. Exams, a cold, a breakup, all three. Here’s how to come back without a big speech:</p>
+    <ul>
+      <li>Restart one habit, not all of them. Choose the one that makes the rest easier. For many people that’s sleep.</li>
+      <li>Use low-battery mode for the first three days, even if you feel great.</li>
+      <li>Start on a normal Wednesday. You don’t need a Monday, a new month or a new notebook.</li>
+    </ul>
+    <div class="try"><h3>Try this today</h3><p>Pick one habit and write its low-battery version on a sticky note. Put it where you’ll see it on your worst day, because that’s when you’ll need it.</p></div>
+    ${sources([['UCL on how habits form', 'https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit'], ['the 21-day myth and missing a day', 'https://jamesclear.com/new-habit'], ['Katy Milkman’s audiobook experiment', 'https://knowledge.wharton.upenn.edu/article/researchers-used-hunger-games-encourage-healthier-choices/'], ['its follow-up study', 'https://faculty.wharton.upenn.edu/wp-content/uploads/2017/07/TemptationBundling.pdf'], ['the self-compassion experiments', 'https://pubmed.ncbi.nlm.nih.gov/22645164/']])}`,
+
+  a5: `
+    <p>You sat down at six. It’s now nine. Technically you’ve been studying for three hours, and you have half a page plus a strong opinion about a stranger’s kitchen renovation.</p>
+    <p>Three hours of half-focus is more tiring than one hour of real focus, and you get less for it. Here’s how to swap.</p>
+    <h3>Your attention is leaking</h3>
+    <p>Professor Gloria Mark has been timing people at their screens for over 20 years. In 2003 they stayed on one screen for about two and a half minutes. In recent years the average is 47 seconds. You’re not broken. You’ve just had a lot of practice at switching.</p>
+    <p>Even the message you ignore costs you something. In a study with 166 students, simply getting a notification hurt their focus about as much as actually using the phone.</p>
+    <h3>Meet attention residue</h3>
+    <p>When you jump from one thing to another, part of your mind stays behind. Researcher Sophie Leroy calls that attention residue. Answer one “quick” message in the middle of an essay, and the essay gets whatever is left of you.</p>
+    <h3>Build one good focus block</h3>
+    <ul>
+      <li><strong>One target you can finish.</strong> “Solve 8 derivative problems” works. “Study maths” doesn’t.</li>
+      <li><strong>Phone out of the room.</strong> Face down on the desk still counts as in the room.</li>
+      <li><strong>A length you can keep.</strong> Start with 25 minutes and work up to 50, or even 90. There’s no magic number.</li>
+      <li><strong>A “later” list.</strong> When your brain says “wait, how old is Zendaya?”, write it on paper and keep going.</li>
+    </ul>
+    <h3>Timer or no timer?</h3>
+    <p>Scientists have compared Pomodoro-style timers with taking a break whenever you like, and the results are mixed. In one study the timer group felt less tired. In another they got tired faster. Try each for a week and keep the one you don’t hate.</p>
+    <p>Do take the breaks, though. A review of 22 studies found that even breaks of ten minutes or less leave people with more energy and less fatigue. After something really draining, take longer. Walk, stretch, refill your water, look out of the window. A feed gives your brain more to process, so it doesn’t count.</p>
+    <h3>What a good two hours looks like</h3>
+    <ul>
+      <li><strong>18:00:</strong> choose two targets, put your phone in another room, fill up your water.</li>
+      <li><strong>18:05:</strong> first block, 45 minutes. It feels itchy at the start. Stay anyway.</li>
+      <li><strong>18:50:</strong> 15-minute break. Move, snack, look at something far away.</li>
+      <li><strong>19:05:</strong> second block, 45 minutes, on the second target.</li>
+      <li><strong>19:50:</strong> ten minutes to check your work and write your bookmark. Done by eight.</li>
+    </ul>
+    <p>Home too noisy, or too close to your bed? Take your two targets to a café. The Quiet filter in our Sofia Study Spots is there for this.</p>
+    <h3>End with a bookmark</h3>
+    <p>Before you close the laptop, take one minute to write where you stopped and what comes next. Leroy’s research shows this tiny note helps your mind let go of unfinished work. Tomorrow you start on the exact line, instead of spending ten minutes looking for it.</p>
+    <div class="try"><h3>Try this tonight</h3><p>One block. One target. 25 minutes, phone in another room, and a one-minute bookmark at the end. Then close everything and enjoy your evening.</p></div>
+    ${sources([['Gloria Mark on attention spans', 'https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024'], ['the notification study', 'https://www.eurekalert.org/news-releases/595284'], ['Sophie Leroy on returning to a task', 'https://www.washington.edu/news/2018/01/16/task-interrupted-a-plan-for-returning-helps-you-move-on/'], ['timers versus free breaks, 2023', 'https://pubmed.ncbi.nlm.nih.gov/36859717/'], ['and 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/'], ['the review of short breaks', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9432722/']])}`
 };
-document.querySelectorAll('[data-open]').forEach(b => b.onclick = () =>
-  openModal(b.closest('article').querySelector('h3').textContent, articles[b.dataset.open]));
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+  const text = articles[b.dataset.open], minutes = Math.round(text.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200);
+  openModal(b.closest('article').querySelector('h3').textContent, `<p class="time">${minutes} min read</p>` + text);
+});
 
 /* ----- Study spots: edit this list to add real places ----- */
   const spots = [
@@ -520,27 +695,53 @@ const recipes = [
   }
 ];
 
-let loggedKcal = 0;
-let loggedProtein = 0;
+/* ----- My day: kept on this device until midnight, and editable at any time ----- */
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
+const emptyDay = () => ({date: today(), items: {}, target: null}); // items: {recipe id: how many}
+let day = emptyDay();
+try {
+  const saved = JSON.parse(localStorage.getItem('genzlab-day'));
+  if (saved && saved.date === day.date && saved.items) day = saved;
+} catch {}
+function saveDay() { try { localStorage.setItem('genzlab-day', JSON.stringify(day)); } catch {} updateTracker(); }
+function checkNewDay() { if (day.date !== today()) { day = emptyDay(); saveDay(); } }
+function changeItem(id, by) {
+  checkNewDay();
+  const count = (day.items[id] || 0) + by;
+  if (count > 0) day.items[id] = count; else delete day.items[id];
+  saveDay();
+}
 
 function updateTracker() {
-  const bar = $('#macroTracker');
-  if (loggedKcal === 0) {
-    bar.style.display = 'none';
-    return;
-  }
-  bar.style.display = 'block';
-  const targetKcal = parseInt($('#kcal').textContent, 10);
-  const targetP = parseInt($('#protein').textContent, 10);
-
-  if (!isNaN(targetKcal) && !isNaN(targetP)) {
-    const kcalLeft = targetKcal - loggedKcal;
-    const pLeft = targetP - loggedProtein;
-    $('#trackerText').innerHTML = `<strong>Logged today:</strong> ${loggedKcal} kcal / ${loggedProtein}g P · <strong>Left:</strong> ${kcalLeft > 0 ? kcalLeft : 0} kcal, ${pLeft > 0 ? pLeft : 0}g P`;
-  } else {
-    $('#trackerText').innerHTML = `<strong>Logged today:</strong> ${loggedKcal} kcal · ${loggedProtein}g protein <em>(run the calculator above to see what's left!)</em>`;
-  }
+  const eaten = recipes.filter(r => day.items[r.id]);
+  const sum = key => eaten.reduce((total, r) => total + r[key] * day.items[r.id], 0);
+  const kcal = sum('kcal'), protein = sum('protein'), left = (goal, n) => Math.max(goal - n, 0);
+  $('#macroTracker').hidden = !eaten.length;
+  if (!eaten.length) openDayList(false);
+  $('#trackerText').innerHTML = `<strong>Logged today:</strong> ${kcal} kcal, ${protein}g protein. ` + (day.target
+    ? `<strong>Left:</strong> ${left(day.target.kcal, kcal)} kcal, ${left(day.target.protein, protein)}g protein`
+    : 'Run the calculator above to see what’s left.');
+  $('#dayList').innerHTML = eaten.map(r => `<li>
+      <span><strong>${r.name}</strong><br>${r.kcal * day.items[r.id]} kcal, ${r.protein * day.items[r.id]}g protein</span>
+      <span class="count"><button data-id="${r.id}" data-by="-1" aria-label="One less ${r.name}">−</button><b>${day.items[r.id]}</b><button data-id="${r.id}" data-by="1" aria-label="One more ${r.name}">+</button></span>
+      <button class="link" data-id="${r.id}" data-by="-999" aria-label="Remove ${r.name}">Remove</button>
+    </li>`).join('');
+  document.querySelectorAll('[data-add-recipe]').forEach(b => b.textContent = day.items[b.dataset.addRecipe] ? 'Add one more' : 'Add to day');
 }
+function openDayList(open) {
+  $('#dayList').hidden = !open;
+  $('#editDay').setAttribute('aria-expanded', open);
+  $('#editDay').textContent = open ? 'Done' : 'Edit';
+}
+$('#editDay').onclick = () => openDayList($('#dayList').hidden);
+$('#dayList').onclick = e => {
+  const b = e.target.closest('[data-by]');
+  if (!b) return;
+  const {id, by} = b.dataset;
+  changeItem(id, +by);
+  ($(`#dayList [data-id="${id}"][data-by="${by}"]`) || $('#editDay')).focus(); // the list was redrawn, keep the keyboard in place
+};
+$('#resetTracker').onclick = () => { day.items = {}; saveDay(); };
 
 /* Drawings for the recipe cards, by recipe id. A recipe without one just shows no picture. */
 const draw = (bg, shapes) => `<svg viewBox="0 0 320 220" aria-hidden="true" style="--bg:var(--${bg})">${shapes}</svg>`;
@@ -598,19 +799,8 @@ document.querySelectorAll('[data-recipe]').forEach(b => b.onclick = () => {
   openModal(rec.name, rec.details);
 });
 
-document.querySelectorAll('[data-add-recipe]').forEach(b => b.onclick = () => {
-  const rec = recipes.find(r => r.id === b.dataset.addRecipe);
-  loggedKcal += rec.kcal;
-  loggedProtein += rec.protein;
-  updateTracker();
-});
-
-$('#resetTracker').onclick = () => {
-  loggedKcal = 0;
-  loggedProtein = 0;
-  updateTracker();
-};
-
+document.querySelectorAll('[data-add-recipe]').forEach(b => b.onclick = () => changeItem(b.dataset.addRecipe, 1));
+updateTracker();
 
 /* ----- Macros: Mifflin-St Jeor ----- */
 $('#calcForm').onsubmit = e => {
@@ -627,6 +817,7 @@ $('#calcForm').onsubmit = e => {
   const carbs = (kcal - protein*4 - fats*9)/4;    // the rest
   for (const [id, v] of Object.entries({kcal, protein, carbs, fats})) $('#'+id).textContent = Math.round(v);
   $('#barP').style.flexGrow = protein*4/kcal; $('#barC').style.flexGrow = carbs*4/kcal; $('#barF').style.flexGrow = fats*9/kcal;
+  checkNewDay(); day.target = {kcal: Math.round(kcal), protein: Math.round(protein)}; saveDay();
 };
 
 /* ----- Templates & Vision Board Guide ----- */
@@ -756,6 +947,14 @@ if (templateGrid) {
   });
 }
 
+/* ----- Tab icon: a tiny version of the window, with the same sky ----- */
+function setTabIcon(sky) {
+  const [air, orb, far, near] = {morning:['#F6CFC0','#FBDD7E','#BDB4D6','#9DBB9F'], day:['#A9C3E8','#FBDD7E','#EDB9BC','#93B797'], evening:['#F0A98F','#FFE59A','#A892BD','#86A58B'], night:['#59659A','#FBEFC9','#3F4A7A','#5C7F78']}[sky];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="a"><path d="M8 58V30a24 24 0 0 1 48 0v28z"/></clipPath><path d="M3 63V30a29 29 0 0 1 58 0v33z" fill="#4A3F35"/><g clip-path="url(#a)"><path d="M0 0h64v64H0z" fill="${air}"/><circle cx="${sky === 'morning' ? 24 : sky === 'evening' ? 42 : 33}" cy="${sky === 'evening' || sky === 'morning' ? 32 : 24}" r="11" fill="${orb}"/>${sky === 'night' ? `<circle cx="28" cy="21" r="10" fill="${air}"/>` : ''}<path d="M0 64V44c14-10 30-10 64 2v18z" fill="${far}"/><path d="M0 64V56c20-10 36-8 64-10v18z" fill="${near}"/></g></svg>`;
+  $('#tabIcon').type = 'image/svg+xml';
+  $('#tabIcon').href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
 /* ----- Hero window: sky, sun and suggestion follow the time in Sofia ----- */
 const suggestions = [ // [from hour, text, what it opens]
   [0,  'Still scrolling? This one’s for you', '[data-open="a1"]'],
@@ -786,6 +985,7 @@ function updateWindow() {
     win.style.setProperty('--sun-x', 80 + 240*t + 'px');
     win.style.setProperty('--sun-y', 262 - 150*Math.sin(Math.PI*t) + 'px');
   }
+  setTabIcon(win.dataset.sky);
   let [text, target] = suggestions.filter(s => hour >= s[0]).pop().slice(1);
   if (parts.weekday === 'Sun' && hour >= 11 && hour < 22) [text, target] = sunday;
   $('#nowTime').textContent = `It’s ${parts.hour}:${parts.minute} in Sofia.`;
@@ -794,7 +994,20 @@ function updateWindow() {
   $('#now').hidden = false;
 }
 updateWindow();
-setInterval(updateWindow, 30000);
+setInterval(() => { updateWindow(); checkNewDay(); }, 30000);
+
+/* ----- About: opened from the link at the very bottom ----- */
+$('#aboutLink').onclick = () => openModal('About Gen Z Lab', `
+  <p>Gen Z Lab is a small project from Sofia about feeling better without turning your life into a spreadsheet.</p>
+  <p>It’s for the days when your brain feels fried, your screen time is a little scary, and every piece of advice online starts with “wake up at 5 AM.” Here you’ll find short reads on focus and habits, easy high-protein meals, reset guides, and places in Sofia where you can study in peace.</p>
+  <h3>What we care about</h3>
+  <ul>
+    <li><strong>Honest over impressive.</strong> Our articles link to the research behind them, so you can check it yourself. If the science is mixed, we say so.</li>
+    <li><strong>Small steps.</strong> If a tip only works on a perfect day, it isn’t a good tip.</li>
+    <li><strong>No hustle guilt.</strong> Rest counts.</li>
+  </ul>
+  <h3>What’s next</h3>
+  <p>The site is brand new and growing. Next we’re visiting the study spots on our list, to take our own photos and check the Wi-Fi, the noise and the outlets ourselves. Until then, treat those ratings as a starting point.</p>`);
 </script>
 </body>
 </html>
