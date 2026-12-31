@@ -3,88 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gen Z Lab | Reset your focus. Build your life.</title>
-<meta name="description" content="Focus and habit articles, free templates, a macros calculator and chill study spots in Sofia.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<title>Gen Z Lab | Soft life, sharp mind.</title>
+<meta name="description" content="Focus and habit articles, reset guides, a macros calculator, high-protein recipes and chill study spots in Sofia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
 /* ===== Tokens ===== */
-:root{--oat:#F7F3EC;--linen:#EFE8DD;--ink:#4A3F35;--taupe:#7D6F63;--sand:#E0D5C5;--sage:#B8CBB8;--blush:#E8C7C8;--butter:#F3E3B8;--peri:#C9D4E3;--shadow:0 10px 30px rgba(74,63,53,.08);color-scheme:light}
+:root{
+  --oat:#F7F3EC;--linen:#EFE8DD;--paper:#FFFDF9;--ink:#4A3F35;--taupe:#5F5349;--sand:#E0D5C5;
+  --sage:#B8CBB8;--blush:#E8C7C8;--butter:#F3E3B8;--peri:#C9D4E3;
+  /* one step deeper, for drawings only */
+  --sage-d:#8FAA92;--blush-d:#CF979B;--butter-d:#E3C473;--peri-d:#9CAFCB;--crust:#D6AF86;
+  /* Playfair is only used for Cyrillic names, which Fraunces does not have */
+  --serif:Fraunces,"Playfair Display",Georgia,serif;
+  --hill:clamp(34px,6.5vw,92px);
+  color-scheme:light;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--oat);color:var(--ink);font:400 16px/1.65 "DM Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
-h1{font-size:clamp(2.6rem,6.5vw,4.6rem);letter-spacing:-.02em}
-h2{font-size:clamp(1.8rem,4vw,2.5rem)}
-h3{font-size:1.25rem}
-.wrap{width:min(1120px,100% - 40px);margin:auto}
-section{padding:80px 0}
-.lead{color:var(--taupe);max-width:56ch;margin:12px 0 32px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html:has(dialog[open]){overflow:hidden}
+body{background:var(--oat);color:var(--ink);font:400 1rem/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.25rem);letter-spacing:-.02em;font-variation-settings:"SOFT" 100}
+h3{font-size:1.3rem;letter-spacing:-.005em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.lead{color:var(--taupe);max-width:56ch;margin:12px 0 36px;font-size:1.08rem;text-wrap:pretty}
+.muted{color:var(--taupe)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
 
-/* ===== Buttons, cards, tags ===== */
-.btn{display:inline-block;font:600 .95rem "DM Sans",sans-serif;color:var(--ink);background:var(--sage);border:1px solid transparent;border-radius:16px;padding:11px 22px;cursor:pointer;text-decoration:none;transition:filter .2s}
-.btn:hover{filter:brightness(.95)}
-.btn.alt{background:transparent;border-color:var(--sand)}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--linen);border:1px solid var(--sand);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.card p{color:var(--taupe)}
-.card .btn{margin-top:auto}
-.tag{background:var(--sage);border-radius:16px;padding:2px 12px;font-size:.82rem;font-weight:600;color:var(--ink)}
-.blush{background:var(--blush)}.butter{background:var(--butter)}.peri{background:var(--peri)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
+/* ===== Buttons and tags ===== */
+.btn{display:inline-block;font:600 .95rem/1.4 "DM Sans",sans-serif;color:var(--ink);background:var(--sage);border:1px solid transparent;border-radius:99px;padding:11px 22px;cursor:pointer;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:#A9C0AA}
+.btn.alt{background:transparent;border-color:rgba(74,63,53,.32)}
+.btn.alt:hover{background:rgba(74,63,53,.07)}
+.link{font:600 .95rem/1.5 "DM Sans",sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.link:hover{text-decoration-thickness:2px}
+.tag{display:inline-block;background:var(--sage);border-radius:99px;padding:2px 12px;font-size:.84rem;font-weight:600;white-space:nowrap}
+.tag.blush{background:var(--blush)}.tag.butter{background:var(--butter)}.tag.peri{background:var(--peri)}
 
 /* ===== Navigation ===== */
-header{position:sticky;top:0;z-index:10;background:var(--oat);border-bottom:1px solid var(--sand)}
+header{position:sticky;top:0;z-index:10;background:var(--oat)}
 nav{display:flex;justify-content:space-between;align-items:center;min-height:68px}
-.brand{font:600 1.35rem Fraunces,serif;color:var(--ink);text-decoration:none}
+.brand{font:600 1.4rem var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink);text-decoration:none}
 .links{display:flex;gap:28px;list-style:none}
 .links a{color:var(--ink);text-decoration:none}
 .links a:hover{text-decoration:underline;text-underline-offset:6px}
 .burger{display:none}
 
-/* ===== Hero: arched "window" with a slow sun ===== */
-.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
-.hero p{font-size:1.15rem}
-.arch{height:390px;border-radius:200px 200px 24px 24px;background:var(--peri);border:10px solid var(--linen);box-shadow:var(--shadow);position:relative;overflow:hidden}
-.arch i{position:absolute;border-radius:50%}
-.arch i:nth-child(1){width:110px;height:110px;background:var(--butter);left:calc(50% - 55px);top:90px}
-.arch i:nth-child(2){width:150%;height:220px;background:var(--blush);left:-70%;bottom:-90px}
-.arch i:nth-child(3){width:160%;height:200px;background:var(--sage);right:-75%;bottom:-100px}
+/* ===== Sections are hills: each colour rises over the one before it ===== */
+section{padding-block:clamp(48px,7vw,88px)}
+.band{position:relative;margin-top:calc(var(--hill)*-1);padding-top:calc(var(--hill) + clamp(20px,4vw,48px));border-radius:var(--curve,62% 38%) 0 0/var(--hill) var(--hill) 0 0}
+.band{scroll-margin-top:calc(var(--hill)*-.8)}
+.before-band{padding-bottom:calc(var(--hill) + clamp(48px,7vw,88px))}
 
-/* ===== Filters and calculator ===== */
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:1.24fr .76fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+h1{font-size:clamp(3.4rem,11.2vw,8.4rem);line-height:.94;letter-spacing:-.035em}
+/* The letters do what the words say: rounded for "soft", crisp for "sharp" */
+h1 span{display:block;white-space:nowrap}
+h1 .soft{font-weight:600;letter-spacing:-.03em;font-variation-settings:"opsz" 36,"SOFT" 100,"WONK" 1}
+h1 .sharp{font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.hero .lead{margin:26px 0 30px;font-size:1.15rem;max-width:44ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ===== The window: shows Sofia at the current Sofia time ===== */
+.window svg{display:block;width:100%;height:auto;overflow:visible}
+.window{--sky:#C9D4E3;--far:#A9BAD1;--mid:#E8C7C8;--city:#FBF3E8;--pane:#C9D4E3;--front:#B8CBB8;--tree:#93AE96;--gold:#E3C473;--orb:#F6E2A6;--sun-x:200px;--sun-y:130px}
+.window[data-sky=morning]{--sky:#F4DDD3;--far:#C3BFD6;--mid:#EBC9BE;--city:#FFF6E9;--pane:#E9CFC6;--orb:#F9E4A4}
+.window[data-sky=evening]{--sky:#F0C6B4;--far:#B5A6C3;--mid:#D8A5AB;--city:#F6E0CF;--pane:#F7DE9A;--front:#A6B9A8;--tree:#839C88;--orb:#FBE3A2}
+.window[data-sky=night]{--sky:#7E8AAE;--far:#66719A;--mid:#8D87AA;--city:#5B658C;--pane:#F6DF9C;--front:#6F8783;--tree:#5C736F;--gold:#C9B27A;--orb:#F8ECC9;--sun-x:268px;--sun-y:112px}
+.sky{fill:var(--sky)}.far{fill:var(--far)}.mid{fill:var(--mid)}.city{fill:var(--city)}.pane{fill:var(--pane)}.dome{fill:var(--gold);stroke:var(--gold);stroke-width:0}.front{fill:var(--front)}.tree{fill:var(--tree)}
+.orb{transform:translate(var(--sun-x),var(--sun-y))}
+.orb circle{fill:var(--orb)}
+.orb .bite{fill:var(--sky);opacity:0}
+.stars{fill:#F8ECC9;opacity:0}
+.window[data-sky=night] :is(.stars,.bite){opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .orb{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{transform:translate(var(--sun-x),340px)}}
+}
+.now{margin-top:18px;text-wrap:balance;text-align:center;line-height:1.5}
+.now .link{display:block;margin:2px auto 0;text-align:center}
+
+/* ===== Articles ===== */
+#articles{padding-top:clamp(16px,2.5vw,32px)}
+.read{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4.5vw,64px);align-items:stretch}
+.feature{background:var(--blush);border-radius:220px 220px 28px 28px;padding:clamp(48px,5vw,64px) clamp(26px,3vw,40px) 36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.feature svg{display:block;overflow:visible;width:min(270px,78%);height:auto;margin:0 auto 10px}
+.feature h3{font-size:clamp(1.7rem,2.9vw,2.25rem);line-height:1.1;font-variation-settings:"SOFT" 100}
+.feature .btn{margin-top:auto;background:var(--paper)}
+.feature .btn:hover{background:var(--oat)}
+.rows{display:flex;flex-direction:column;justify-content:space-between}
+.row{position:relative;flex:1;display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-content:center;align-items:start;padding:22px 0;border-top:1px solid var(--sand)}
+.row:first-child{border-top:0}
+.row p{grid-column:1/-1;max-width:56ch}
+.row .link{grid-column:1}
+.row .tag{grid-column:2;grid-row:1}
+.row .link{margin-top:6px}
+.row .link::after{content:"";position:absolute;inset:0}
+.row:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* ===== Study spots ===== */
+#spots{background:var(--peri);--curve:62% 38%}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.filters .btn[aria-pressed="true"]{background:var(--ink);color:var(--oat)}
-[hidden]{display:none!important}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
-label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--oat);border:1px solid var(--sand);border-radius:16px;padding:10px 14px}
+.filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--oat)}
+.spots{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.spot{background:var(--paper);border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.spot dl{width:100%;margin:auto 0 16px;padding-top:16px}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:30px;margin-top:2px}
+.spot dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--linen);font-size:.95rem}
+.spot dt{color:var(--taupe)}
+.spot dd{font-weight:600}
+.bars{display:inline-flex;align-items:flex-end;gap:3px;margin-right:8px;vertical-align:-1px}
+.bars i{width:5px;border-radius:3px;background:var(--linen)}
+.bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:10px}.bars i:nth-child(4){height:12px}.bars i:nth-child(5){height:14px}
+.bars i.on{background:var(--sage-d)}
+
+/* ===== Macros calculator ===== */
+#macros{background:var(--butter);--curve:36% 64%}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;background:var(--paper);border-radius:28px;padding:clamp(22px,3vw,32px)}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem;align-content:start}
+input,select{width:100%;min-width:0;height:48px;font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background-color:var(--oat);border:1px solid #A89A8A;border-radius:14px;padding:0 14px}
+select{appearance:none;padding-right:38px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234A3F35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
 .full{grid-column:1/-1}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stat{border-radius:24px;padding:24px;background:var(--sage);box-shadow:var(--shadow)}
-.stat b{display:block;font:600 2.2rem Fraunces,serif}
+.kcal b{display:block;font:600 clamp(4rem,9vw,6.5rem)/1 var(--serif);letter-spacing:-.03em;font-variation-settings:"SOFT" 100}
+.split{display:flex;gap:4px;height:26px;margin:26px 0 18px}
+.split i{flex:1 1 0;border-radius:6px;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.split i:first-child{border-radius:99px 6px 6px 99px}.split i:last-child{border-radius:6px 99px 99px 6px}
+.calc:has(#kcal:empty) .split{opacity:.45}
+.calc b:empty::before{content:"–";opacity:.4}
+.p{background:var(--blush-d)}.c{background:var(--sage-d)}.f{background:var(--peri-d)}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.macros b{display:block;font:600 1.9rem/1.2 var(--serif)}
+.macros span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--dot);margin-right:7px}
+.note{margin-top:28px;font-size:.95rem;color:var(--taupe);max-width:52ch}
 
-/* ===== Modal and footer ===== */
-dialog{margin:auto;width:min(600px,100% - 32px);max-height:85vh;border:1px solid var(--sand);border-radius:24px;background:var(--oat);color:var(--ink);padding:32px;box-shadow:var(--shadow)}
-dialog::backdrop{background:rgba(74,63,53,.45)}
-dialog p,dialog ul{margin:14px 0}
-dialog ul{padding-left:20px}
-footer{border-top:1px solid var(--sand);background:var(--linen);padding:40px 0;color:var(--taupe)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-footer a{color:var(--ink);margin-right:18px}
+/* ===== Recipes ===== */
+#recipes{background:var(--oat);--curve:58% 42%}
+.recipes{display:grid;gap:44px 28px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.recipe{display:flex;flex-direction:column;align-items:flex-start}
+.recipe svg{display:block;width:100%;height:auto;border-radius:28px;background:var(--bg);margin-bottom:18px}
+.recipe .muted{margin:6px 0 16px}
+.recipe .actions{margin-top:auto;align-items:center;gap:20px}
+.recipe .btn{padding:9px 18px}
+#macroTracker{position:sticky;top:80px;z-index:5;background:var(--paper);border-radius:22px;padding:12px 14px 12px 22px;margin-bottom:28px;box-shadow:0 8px 28px rgba(74,63,53,.16)}
+#macroTracker>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px}
 
-/* ===== Mobile ===== */
+/* ===== Reset guides ===== */
+#templates{padding-top:clamp(24px,4vw,48px)}
+.guides{display:grid;gap:44px 28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.guide{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.guide .art{width:100%;border-radius:50% 50% 28px 28px/51.5% 51.5% 28px 28px;overflow:hidden;background:var(--bg);margin-bottom:8px}
+.guide .art svg{display:block;width:100%;height:auto}
+.guide .btn{margin-top:auto}
+.guide .tag{margin-bottom:8px;white-space:normal;border-radius:13px;font-size:.8rem;padding:3px 10px}
+
+/* ===== Reading window ===== */
+dialog{margin:auto;width:min(680px,100% - 24px);max-height:88vh;border:0;border-radius:28px;background:var(--paper);color:var(--ink);padding:0 clamp(22px,5vw,48px) 40px}
+dialog::backdrop{background:rgba(74,63,53,.5)}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:var(--paper);padding:30px 0 14px}
+.bar h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.12}
+.bar .btn{flex:none;padding:8px 18px}
+#modalBody h3{margin:30px 0 8px}
+#modalBody p,#modalBody ul{margin:12px 0}
+#modalBody ul{padding-left:20px}
+#modalBody li{margin:8px 0}
+#modalBody li::marker{color:var(--blush-d)}
+
+/* ===== Footer ===== */
+footer{background:var(--sage);--curve:40% 60%;padding-bottom:48px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+footer .brand{font-size:2rem}
+footer a{color:var(--ink);margin-right:18px;text-underline-offset:5px}
+
+/* ===== Smaller screens ===== */
+@media(max-width:900px){
+  .read{grid-template-columns:1fr}
+  .feature{border-radius:32px;padding-top:36px}
+  .feature svg{margin-inline:0;width:220px}
+  .feature .btn{margin-top:10px}
+}
 @media(max-width:780px){
-  .burger{display:block;padding:7px 14px}
+  .burger{display:block;padding:8px 18px}
   .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--oat);border-bottom:1px solid var(--sand);padding:8px 20px 16px}
   .links.open{display:flex}
-  .links a{display:block;padding:10px 0}
-  .hero,.calc{grid-template-columns:1fr}
-  .arch{height:260px}
-  section{padding:56px 0}
+  .links a{display:block;padding:11px 0}
+  .calc{grid-template-columns:1fr}
 }
-@media(max-width:420px){form,.stats{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr}
+  h1{font-size:clamp(3rem,18.6vw,7rem)}
+  .window{width:min(300px,82%);margin-inline:auto}
+  .now{width:max-content;max-width:100%;margin-inline:auto}
+}
+@media(max-width:360px){form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.split i{transition:none}}
 </style>
 </head>
 <body>
@@ -92,13 +208,13 @@ footer a{color:var(--ink);margin-right:18px}
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#top">Gen Z Lab</a>
-    <button class="btn alt burger" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <button class="btn alt burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="links" id="menu">
       <li><a href="#articles">Articles</a></li>
       <li><a href="#spots">Sofia Study Spots</a></li>
       <li><a href="#macros">Macros Calculator</a></li>
-      <li><a href="#templates">Templates</a></li>
       <li><a href="#recipes">Recipes</a></li>
+      <li><a href="#templates">Reset Guides</a></li>
     </ul>
   </nav>
 </header>
@@ -107,48 +223,89 @@ footer a{color:var(--ink);margin-right:18px}
   <!-- ===== Hero ===== -->
   <section class="wrap hero">
     <div>
-      <h1>Reset your focus. Build your life.</h1>
-      <p class="lead">Useful tools, real talk on dopamine and habits, free templates and the chillest places to study in Sofia. No hustle guilt required.</p>
-      <a class="btn" href="#spots">Explore Study Spots</a>
-      <a class="btn alt" href="#macros">Try Macro Calculator</a>
+      <!-- HEADLINE: change the two lines here (and in <title> at the top of the file) -->
+      <h1><span class="soft">Soft life,</span> <span class="sharp">sharp mind.</span></h1>
+      <p class="lead">Honest reads on focus and habits, easy high-protein meals, and the chillest places to study in Sofia. No hustle guilt required.</p>
+      <div class="actions">
+        <a class="btn" href="#spots">Explore Study Spots</a>
+        <a class="btn alt" href="#macros">Try Macro Calculator</a>
+      </div>
     </div>
-    <div class="arch" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="window" id="window">
+      <svg viewBox="0 0 400 506" aria-hidden="true">
+        <defs><clipPath id="glass"><path d="M30 470V200a170 170 0 0 1 340 0v270z"/></clipPath></defs>
+        <path d="M14 480V200a186 186 0 0 1 372 0v280z" fill="#FFFDF9"/>
+        <g clip-path="url(#glass)">
+          <rect class="sky" width="400" height="480"/>
+          <g class="stars"><circle cx="110" cy="120" r="2.6"/><circle cx="160" cy="70" r="2"/><circle cx="196" cy="140" r="2.2"/><circle cx="84" cy="196" r="2"/><circle cx="330" cy="190" r="2.4"/><circle cx="146" cy="190" r="1.8"/><circle cx="228" cy="62" r="2.4"/></g>
+          <g class="orb"><circle r="46"/><circle class="bite" r="42" cx="-20" cy="-10"/></g>
+          <!-- Vitosha -->
+          <path class="far" d="M-10 480V318C40 300 70 262 118 246c30-10 48-30 84-32 34-2 52 16 84 24 46 12 74 48 134 70v172z"/>
+          <path class="mid" d="M-10 480V352c60-26 118-34 178-20 70 16 140 6 252-26v174z"/>
+          <!-- Rooftops -->
+          <g class="city">
+            <path d="M40 480V372h46v108zM92 480V350h34v130zM300 480V346h42v134zM346 480V376h40v104z"/>
+            <path d="M144 480v-78h92v78zM236 480V356h34v124z"/>
+          </g>
+          <g class="dome"><path d="M160 402v-6a30 30 0 0 1 60 0v6zM138 404v-6a12 12 0 0 1 24 0v6zM218 404v-6a12 12 0 0 1 20 0v6zM234 358v-4a19 19 0 0 1 38 0v4z"/><path d="M189 370v-20M183.500 356h11M253 338v-18M248 325.500h10" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="pane">
+            <path d="M50 384h9v12h-9zM67 384h9v12h-9zM50 406h9v12h-9zM100 362h8v12h-8zM112 362h8v12h-8zM100 384h8v12h-8zM310 358h9v12h-9zM326 358h9v12h-9zM326 380h9v12h-9zM310 402h9v12h-9zM356 388h9v12h-9z"/>
+            <path d="M180 444v-16a10 10 0 0 1 20 0v16zM155 440v-10a6 6 0 0 1 12 0v10zM213 440v-10a6 6 0 0 1 12 0v10zM247 392v-10a6 6 0 0 1 12 0v10z"/>
+          </g>
+          <!-- Park -->
+          <path class="tree" d="M20 480v-44a22 22 0 1 1 44 0v44zM336 480v-40a26 26 0 1 1 52 0v40zM226 480v-20a17 17 0 1 1 34 0v20z"/>
+          <path class="front" d="M-10 490v-34c80-24 150-14 220 0 80 14 130 2 200-14v52z"/>
+        </g>
+        <!-- Sill, books, cup -->
+        <rect x="0" y="468" width="400" height="26" rx="10" fill="#FFFDF9"/>
+        <rect x="12" y="494" width="376" height="9" rx="4" fill="#E0D5C5"/>
+        <g><rect x="52" y="450" width="104" height="18" rx="4" fill="#8FAA92"/><rect x="62" y="434" width="88" height="16" rx="4" fill="#E3C473"/><rect x="56" y="419" width="80" height="15" rx="4" fill="#9CAFCB"/></g>
+        <g><path d="M320 432h16a13 13 0 0 1 0 26h-14" fill="none" stroke="#CF979B" stroke-width="7"/><path d="M262 422h62v26a20 20 0 0 1-20 20h-22a20 20 0 0 1-20-20z" fill="#CF979B"/><ellipse cx="293" cy="422" rx="31" ry="6.5" fill="#8A6650"/></g>
+      </svg>
+      <p class="now" id="now" hidden><span id="nowTime"></span> <button class="link" id="nowLink"></button></p>
+    </div>
   </section>
 
   <!-- ===== Articles ===== -->
-  <section class="wrap" id="articles">
-    <h2>Read</h2>
-    <p class="lead">Short, honest reads for a calmer brain.</p>
-    <div class="grid">
-      <article class="card"><span class="tag">Focus</span><h3>Dopamine Detox: What Actually Works (and What’s Hype)</h3><p>You can’t drain your dopamine, but you can redesign your distractions.</p><button class="btn" data-open="a1">Read Article</button></article>
-      <article class="card"><span class="tag blush">Science</span><h3>Why Your Brain Feels Fried at 2 PM</h3><p>Your body clock has a say in your afternoon slump.</p><button class="btn" data-open="a2">Read Article</button></article>
-      <article class="card"><span class="tag butter">Habits</span><h3>Building a Study Routine You Won’t Quit in 3 Days</h3><p>Start so small it feels almost silly.</p><button class="btn" data-open="a3">Read Article</button></article>
-      <article class="card"><span class="tag blush">Habits</span><h3>The Habit &amp; Consistency Blueprint</h3><p>How to keep your routines alive on low-energy, exam-heavy weeks using friction rules and the 2-day rule.</p><button class="btn" data-open="a4">Read article</button></article>
-<article class="card"><span class="tag butter">Study &amp; Focus</span><h3>The Deep Focus &amp; Study Reset</h3><p>How attention actually works—plus 90-minute focus sprints and phone boundaries that cut burnout.</p><button class="btn" data-open="a5">Read article</button></article>
-
+  <section class="before-band" id="articles">
+    <div class="wrap">
+      <h2>Read</h2>
+      <p class="lead">Short, honest reads for a calmer brain.</p>
+      <div class="read">
+        <article class="feature"><svg viewBox="0 0 280 190" aria-hidden="true"><rect x="62" y="22" width="156" height="92" rx="34" fill="#FFFDF9"/><g transform="rotate(-6 140 100)"><rect x="101" y="38" width="78" height="142" rx="17" fill="#4A3F35"/><rect x="107" y="44" width="66" height="130" rx="12" fill="#C9D4E3"/><path d="M119 82c3 5 10 5 13 0M148 82c3 5 10 5 13 0" stroke="#4A3F35" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M135 95c3 3 7 3 10 0" stroke="#4A3F35" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="117" cy="95" r="5.5" fill="#E8C7C8"/><circle cx="163" cy="95" r="5.5" fill="#E8C7C8"/></g><path d="M30 174v-26c0-22 14-32 34-32 50 0 98-10 150-4 24 2 36 14 36 34v28a16 16 0 0 1-16 16h-188a16 16 0 0 1-16-16z" fill="#B8CBB8"/><path d="M30 146c0-20 14-30 34-30 50 0 98-10 150-4 24 2 36 14 36 32-70-14-146-10-220 2z" fill="#FFFDF9"/><path d="M212 18h16l-16 18h16M238 0h11l-11 13h11" stroke="#CF979B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="tag butter">Focus</span><h3>Dopamine Detox: What Actually Works (and What’s Hype)</h3><p>You can’t drain your dopamine, but you can redesign your distractions.</p><button class="btn" data-open="a1">Read article</button></article>
+        <div class="rows">
+          <article class="row"><h3>Why Your Brain Feels Fried at 2 PM</h3><span class="tag blush">Science</span><p class="muted">Your body clock has a say in your afternoon slump.</p><button class="link" data-open="a2">Read article</button></article>
+          <article class="row"><h3>Building a Study Routine You Won’t Quit in 3 Days</h3><span class="tag butter">Habits</span><p class="muted">Start so small it feels almost silly.</p><button class="link" data-open="a3">Read article</button></article>
+          <article class="row"><h3>The Habit &amp; Consistency Blueprint</h3><span class="tag butter">Habits</span><p class="muted">How to keep your routines alive on low-energy, exam-heavy weeks using friction rules and the 2-day rule.</p><button class="link" data-open="a4">Read article</button></article>
+          <article class="row"><h3>The Deep Focus &amp; Study Reset</h3><span class="tag">Study &amp; Focus</span><p class="muted">How attention actually works—plus 90-minute focus sprints and phone boundaries that cut burnout.</p><button class="link" data-open="a5">Read article</button></article>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Study spots (sample data: replace with real places) ===== -->
-  <section class="wrap" id="spots">
-    <h2>Sofia Study Spots</h2>
-    <p class="lead">Your cozy Sofia laptop-and-latte cheat sheet—filtered by vibe, Wi-Fi, outlets, and budget.</p>
-    <div class="filters" role="group" aria-label="Filter study spots">
-      <button class="btn alt" data-filter="all" aria-pressed="true">All</button>
-      <button class="btn alt" data-filter="quiet" aria-pressed="false">Quiet</button>
-      <button class="btn alt" data-filter="wifi" aria-pressed="false">Good Wi-Fi</button>
-      <button class="btn alt" data-filter="outlets" aria-pressed="false">Lots of Outlets</button>
-      <button class="btn alt" data-filter="budget" aria-pressed="false">Budget-Friendly</button>
+  <!-- ===== Study spots ===== -->
+  <section class="band before-band" id="spots">
+    <div class="wrap">
+      <h2>Sofia Study Spots</h2>
+      <p class="lead">Your cozy Sofia laptop-and-latte cheat sheet—filtered by vibe, Wi-Fi, outlets, and budget.</p>
+      <div class="filters" role="group" aria-label="Filter study spots">
+        <button class="btn alt" data-filter="all" aria-pressed="true">All</button>
+        <button class="btn alt" data-filter="quiet" aria-pressed="false">Quiet</button>
+        <button class="btn alt" data-filter="wifi" aria-pressed="false">Good Wi-Fi</button>
+        <button class="btn alt" data-filter="outlets" aria-pressed="false">Lots of Outlets</button>
+        <button class="btn alt" data-filter="budget" aria-pressed="false">Budget-Friendly</button>
+      </div>
+      <div class="spots" id="spotGrid"></div>
     </div>
-    <div class="grid" id="spotGrid"></div>
   </section>
 
   <!-- ===== Macros calculator ===== -->
-  <section class="wrap" id="macros">
-    <h2>Macros Calculator</h2>
-    <p class="lead">A starting estimate for adults, using the Mifflin-St Jeor equation.</p>
-    <div class="calc">
-      <div class="card">
+  <section class="band before-band" id="macros">
+    <div class="wrap">
+      <h2>Macros Calculator</h2>
+      <p class="lead">A starting estimate for adults, using the Mifflin-St Jeor equation.</p>
+      <div class="calc">
         <form id="calcForm">
           <label>Age<input id="age" type="number" min="18" max="100" required></label>
           <label>Sex<select id="sex"><option value="f">Female</option><option value="m">Male</option></select></label>
@@ -164,44 +321,48 @@ footer a{color:var(--ink);margin-right:18px}
           <label class="full">Goal<select id="goal"><option value="cut">Cut</option><option value="keep" selected>Maintain</option><option value="bulk">Bulk</option></select></label>
           <button class="btn full" type="submit">Calculate</button>
         </form>
-      </div>
-      <div>
-        <div class="stats" aria-live="polite">
-          <div class="stat"><b id="kcal">–</b>Daily calories (kcal)</div>
-          <div class="stat blush"><b id="protein">–</b>Protein (g)</div>
-          <div class="stat butter"><b id="carbs">–</b>Carbs (g)</div>
-          <div class="stat peri"><b id="fats">–</b>Fats (g)</div>
+        <div>
+          <div aria-live="polite">
+            <p class="kcal"><b id="kcal"></b>Daily calories (kcal)</p>
+            <div class="split" aria-hidden="true"><i class="p" id="barP"></i><i class="c" id="barC"></i><i class="f" id="barF"></i></div>
+            <div class="macros">
+              <div><b id="protein"></b><span style="--dot:var(--blush-d)">Protein (g)</span></div>
+              <div><b id="carbs"></b><span style="--dot:var(--sage-d)">Carbs (g)</span></div>
+              <div><b id="fats"></b><span style="--dot:var(--peri-d)">Fats (g)</span></div>
+            </div>
+          </div>
+          <p class="note">This is general information, not medical advice. If you’re pregnant, have a health condition or have a hard relationship with food, talk to a doctor or dietitian instead.</p>
         </div>
-        <p class="lead">This is general information, not medical advice. If you’re pregnant, have a health condition or have a hard relationship with food, talk to a doctor or dietitian instead.</p>
       </div>
     </div>
   </section>
+
   <!-- ===== High-Protein Recipes ===== -->
-<section class="wrap" id="recipes">
-  <h2>High-Protein Meals</h2>
-  <p class="lead">Quick, zero-fuss meals to actually hit the numbers you just calculated.</p>
-  <div id="macroTracker" class="card" style="margin-bottom:20px; display:none; padding:16px 20px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-    <span id="trackerText" style="font-size:0.95rem;"></span>
-    <button class="btn alt" id="resetTracker" style="padding:6px 14px; font-size:0.85rem;">Reset Day</button>
-  </div>
-</div>
+  <section class="band" id="recipes">
+    <div class="wrap">
+      <h2>High-Protein Meals</h2>
+      <p class="lead">Quick, zero-fuss meals to actually hit the numbers you just calculated.</p>
+      <div id="macroTracker" role="status" style="display:none">
+        <div>
+          <span id="trackerText"></span>
+          <button class="btn alt" id="resetTracker" style="padding:6px 16px">Reset Day</button>
+        </div>
+      </div>
+      <div class="recipes" id="recipeGrid"></div>
+    </div>
+  </section>
 
-  <div class="grid" id="recipeGrid"></div>
-</section>
-
-
-  <!-- ===== Templates & Vision Boards ===== -->
-<section class="wrap" id="templates">
-  <h2>Reset Guides</h2>
-  <p class="lead">Practical playbooks for building direction, clearing your head, and resetting your week.</p>
-
-  <div class="grid" id="templateGrid"></div>
-</section>
-
+  <!-- ===== Reset guides ===== -->
+  <section class="before-band" id="templates">
+    <div class="wrap">
+      <h2>Reset Guides</h2>
+      <p class="lead">Practical playbooks for building direction, clearing your head, and resetting your week.</p>
+      <div class="guides" id="templateGrid"></div>
+    </div>
+  </section>
 </main>
 
-<footer>
+<footer class="band">
   <div class="wrap">
     <div><span class="brand">Gen Z Lab</span><p>Built in Sofia, Bulgaria</p></div>
     <!-- Replace # with your profile links -->
@@ -210,11 +371,10 @@ footer a{color:var(--ink);margin-right:18px}
   </div>
 </footer>
 
-<!-- Shared modal for articles and template previews -->
+<!-- Shared reading window for articles, recipes and guides -->
 <dialog id="modal" aria-labelledby="modalTitle">
-  <h2 id="modalTitle"></h2>
+  <div class="bar"><h2 id="modalTitle"></h2><button class="btn" id="close">Close</button></div>
   <div id="modalBody"></div>
-  <button class="btn" id="close">Close</button>
 </dialog>
 
 <script>
@@ -229,7 +389,7 @@ document.querySelectorAll('[data-soon]').forEach(a => a.onclick = e => e.prevent
 
 /* ----- Modal ----- */
 const modal = $('#modal');
-function openModal(title, html){ $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; modal.showModal(); }
+function openModal(title, html){ $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; modal.showModal(); modal.scrollTop = 0; }
 $('#close').onclick = () => modal.close();
 modal.onclick = e => { if (e.target === modal) { // click on backdrop closes
   const r = modal.getBoundingClientRect();
@@ -264,14 +424,14 @@ const articles = {
 
 };
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () =>
-  openModal(b.parentElement.querySelector('h3').textContent, articles[b.dataset.open]));
+  openModal(b.closest('article').querySelector('h3').textContent, articles[b.dataset.open]));
 
 /* ----- Study spots: edit this list to add real places ----- */
   const spots = [
-    {name:'Dabov Specialty Coffee', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi','outlets']},
-    {name:'Chucky\'s Coffee House', area:'Oborishte', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi','outlets']},
+    {name:'Dabov Specialty Coffee', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi']},
+    {name:'Chucky\'s Coffee House', area:'Oborishte', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi']},
     {name:'Cafeteria', area:'Lozenets', noise:'Quiet', wifi:5, outlets:'Lots of outlets', tags:['quiet','wifi','outlets']},
-    {name:'Barista Coffee and More', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi','outlets']},
+    {name:'Barista Coffee and More', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi']},
     {name:'+точка (Plustočka)', area:'Oborishte', noise:'Quiet', wifi:4, outlets:'Some outlets', tags:['quiet','wifi','budget']},
     {name:'Urban Coffee / Kofeina', area:'Center', noise:'Lively', wifi:4, outlets:'Lots of outlets', tags:['wifi','outlets','budget']},
     {name:'Tea House (Чайната)', area:'Center', noise:'Quiet', wifi:4, outlets:'Few outlets', tags:['quiet','wifi','budget']},
@@ -280,11 +440,14 @@ document.querySelectorAll('[data-open]').forEach(b => b.onclick = () =>
   ];
 
 $('#spotGrid').innerHTML = spots.map(s => `
-  <article class="card" data-tags="${s.tags.join(' ')}">
-    <h3>${s.name}</h3><p>${s.area}</p>
-    <div class="tags"><span class="tag peri">Noise: ${s.noise}</span><span class="tag butter">Wi-Fi ${s.wifi}/5</span><span class="tag">🔌 ${s.outlets}</span>${s.tags.includes('budget') ? '<span class="tag blush">Budget-friendly</span>' : ''}</div>
-   <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Sofia Bulgaria')}">View on Map</a>
-
+  <article class="spot" data-tags="${s.tags.join(' ')}">
+    <h3>${s.name}</h3><p class="place"><span class="muted">${s.area}</span>${s.tags.includes('budget') ? '<span class="tag blush">Budget-friendly</span>' : ''}</p>
+    <dl>
+      <div><dt>Noise</dt><dd>${s.noise}</dd></div>
+      <div><dt>Wi-Fi</dt><dd><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n => `<i${n <= s.wifi ? ' class="on"' : ''}></i>`).join('')}</span>${s.wifi}/5</dd></div>
+      <div><dt>Outlets</dt><dd>${s.outlets.replace(/( of)? outlets/, '')}</dd></div>
+    </dl>
+    <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Sofia Bulgaria')}">View on map</a>
   </article>`).join('');
 
 document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => {
@@ -293,7 +456,6 @@ document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => {
   document.querySelectorAll('[data-tags]').forEach(c => c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f));
 });
 
-/* ----- High-Protein Recipes ----- */
 /* ----- High-Protein Recipes ----- */
 const recipes = [
   {
@@ -380,17 +542,53 @@ function updateTracker() {
   }
 }
 
+/* Drawings for the recipe cards, by recipe id. A recipe without one just shows no picture. */
+const draw = (bg, shapes) => `<svg viewBox="0 0 320 220" aria-hidden="true" style="--bg:var(--${bg})">${shapes}</svg>`;
+const dots = (list, r, fill) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`).join('');
+const bowl = inside => `<circle cx="160" cy="110" r="88" fill="#FFFDF9"/><circle cx="160" cy="110" r="72" fill="#EFE8DD"/>${inside}`;
+const recipeArt = {
+  r1: draw('sage', `
+    <g transform="rotate(-24 160 110)">
+      <rect x="42" y="50" width="150" height="54" rx="27" fill="#F0D9B0"/><path d="M74 62h70M66 78h40M118 86h46" stroke="#D6AF86" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="184" cy="77" rx="17" ry="27" fill="#FBEFD6"/>${dots([[184,64],[180,88]],7,'#8FAA92')}${dots([[188,78]],7,'#CF979B')}${dots([[178,74]],4,'#FFFDF9')}
+      <rect x="112" y="120" width="150" height="54" rx="27" fill="#F0D9B0"/><path d="M146 132h50M140 160h74M210 142h22" stroke="#D6AF86" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="122" cy="147" rx="17" ry="27" fill="#FBEFD6"/>${dots([[120,134],[126,158]],7,'#8FAA92')}${dots([[118,150]],7,'#CF979B')}${dots([[128,144]],4,'#FFFDF9')}
+    </g>`),
+  r2: draw('butter', bowl(`
+    <path d="M160 38a72 72 0 0 0 0 144z" fill="#FBF1DD"/>${dots([[118,82],[132,104],[112,116],[140,132],[124,146],[142,74],[146,160]],3,'#DCC9A6')}
+    <path d="M160 38a72 72 0 0 1 70 88c-26 10-52 2-70-16z" fill="#8FAA92"/><path d="M174 62c14 8 24 22 28 40M198 66c4 12 6 22 6 36" stroke="#B8CBB8" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <g fill="#D6AF86"><rect x="150" y="112" width="26" height="22" rx="7" transform="rotate(-12 163 123)"/><rect x="180" y="120" width="26" height="22" rx="7" transform="rotate(14 193 131)"/><rect x="158" y="142" width="26" height="22" rx="7" transform="rotate(8 171 153)"/><rect x="188" y="148" width="22" height="19" rx="6" transform="rotate(-18 199 157)"/></g>`)),
+  r3: draw('peri', `
+    <path d="M176 60l22-46" stroke="#CF979B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M112 44h96l-12 142a14 14 0 0 1-14 12h-44a14 14 0 0 1-14-12z" fill="#FFFDF9"/>
+    <path d="M118 78c14-8 28 8 42 0s28 8 42 0l-9 104a10 10 0 0 1-10 9h-46a10 10 0 0 1-10-9z" fill="#F0D6CB"/>
+    <g fill="#FFFDF9" opacity=".75"><rect x="130" y="90" width="24" height="24" rx="6" transform="rotate(-14 142 102)"/><rect x="162" y="98" width="24" height="24" rx="6" transform="rotate(12 174 110)"/></g>`),
+  r4: draw('blush', bowl(`
+    <circle cx="160" cy="110" r="64" fill="#FFFDF9"/><path d="M122 126c18 22 54 24 76 2" stroke="#EFE8DD" stroke-width="8" stroke-linecap="round" fill="none"/>
+    ${dots([[132,84],[154,72],[146,98]],13,'#9CAFCB')}${dots([[176,84],[170,106]],12,'#CF979B')}
+    ${dots([[194,104],[202,118],[188,122],[200,92],[186,140],[176,130]],5.5,'#D6AF86')}${dots([[196,130],[182,112],[208,106]],4,'#E3C473')}`)),
+  r5: draw('butter', `
+    ${[[84,-8],[236,9]].map(([x, a]) => `<g transform="translate(${x} 112) rotate(${a})">
+      <path d="M-56-26c-10-32 18-40 56-40s66 8 56 40v76a14 14 0 0 1-14 14h-84a14 14 0 0 1-14-14z" fill="#D6AF86"/>
+      <path d="M-46-24c-8-24 14-32 46-32s54 8 46 32v70a8 8 0 0 1-8 8h-76a8 8 0 0 1-8-8z" fill="#FBEFD6"/>
+      <path d="M-34-20c4-18 22-14 32-20s30 0 32 16c8 10 2 22 4 32 0 18-16 18-26 22-14 8-22-2-32-2-14-4-14-18-10-26-4-8-4-14 0-22z" fill="#EFCB6B"/>
+      <path d="M-20-14c8-8 14 2 22-4M4 10c8-4 12 4 18-2M-20 14c4 6 10 4 14 8" stroke="#FFFDF9" stroke-width="6" stroke-linecap="round" fill="none"/>
+      ${dots([[-8,-28],[18,-14],[-22,2],[8,24],[24,14]],2.6,'#C0787D')}</g>`).join('')}`),
+  r6: draw('sage', bowl(`
+    ${[[126,82],[116,116],[142,146]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="19" fill="#8FAA92"/><circle cx="${x}" cy="${y}" r="14" fill="#DCE8D6"/>${dots([[x-4,y-4],[x+5,y-1],[x-1,y+6]],1.8,'#8FAA92')}`).join('')}
+    ${dots([[196,84],[206,118],[176,152]],14,'#CF979B')}${dots([[192,80],[202,114],[172,148]],4,'#F0D3D3')}
+    <path d="M142 104c4-16 30-18 38-4s-2 28-18 28-24-10-20-24z" fill="#E9C3AE"/><path d="M152 106c8-6 14 2 20-3M152 117c8-4 12 2 18-2" stroke="#D6A48C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <g fill="#FFFDF9"><rect x="152" y="66" width="18" height="18" rx="4" transform="rotate(16 161 75)"/><rect x="180" y="124" width="16" height="16" rx="4" transform="rotate(-20 188 132)"/><rect x="204" y="136" width="14" height="14" rx="4" transform="rotate(10 211 143)"/></g>`))
+};
+
 $('#recipeGrid').innerHTML = recipes.map(r => `
-  <article class="card">
-    <span class="tag butter">${r.time}</span>
+  <article class="recipe">
+    ${recipeArt[r.id] || ''}
     <h3>${r.name}</h3>
-    <div class="tags">
-      <span class="tag peri">${r.protein}g protein</span>
-      <span class="tag blush">${r.kcal} kcal</span>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn alt" data-recipe="${r.id}">Read Recipe</button>
-      <button class="btn" data-add-recipe="${r.id}" style="padding:8px 14px; font-size:0.85rem;">+ Add to Day</button>
+    <p class="muted">${r.time}, ${r.protein}g protein, ${r.kcal} kcal</p>
+    <div class="actions">
+      <button class="btn" data-add-recipe="${r.id}">Add to day</button>
+      <button class="link" data-recipe="${r.id}">Read recipe</button>
     </div>
   </article>
 `).join('');
@@ -428,6 +626,7 @@ $('#calcForm').onsubmit = e => {
   const fats = kcal*.27/9;                        // 27% of calories
   const carbs = (kcal - protein*4 - fats*9)/4;    // the rest
   for (const [id, v] of Object.entries({kcal, protein, carbs, fats})) $('#'+id).textContent = Math.round(v);
+  $('#barP').style.flexGrow = protein*4/kcal; $('#barC').style.flexGrow = carbs*4/kcal; $('#barF').style.flexGrow = fats*9/kcal;
 };
 
 /* ----- Templates & Vision Board Guide ----- */
@@ -509,17 +708,41 @@ const templates = [
 
 ];
 
+/* Drawings for the guide cards, by guide id */
+const arch = (bg, shapes) => `<div class="art" style="--bg:var(--${bg})"><svg viewBox="0 0 340 330" aria-hidden="true">${shapes}</svg></div>`;
+const guideArt = {
+  t1: arch('blush', `
+    <rect x="62" y="104" width="216" height="172" rx="14" fill="#FFFDF9"/>
+    <rect x="76" y="118" width="58" height="66" rx="8" fill="#C9D4E3"/><circle cx="105" cy="144" r="12" fill="#F3E3B8"/><path d="M76 184v-12c18-14 40-14 58 0v4a8 8 0 0 1-8 8z" fill="#B8CBB8"/>
+    <rect x="142" y="118" width="58" height="50" rx="8" fill="#F3E3B8"/><path d="M158 134h26M158 144h26M158 154h14" stroke="#CDAE62" stroke-width="4" stroke-linecap="round"/>
+    <rect x="208" y="118" width="56" height="78" rx="8" fill="#B8CBB8"/><path d="M236 182v-34M236 164c-12 0-16-8-16-16 10 0 16 6 16 16zM236 156c0-10 6-16 16-16 0 10-6 16-16 16z" stroke="#6F8C74" stroke-width="4" fill="#8FAA92" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="76" y="192" width="58" height="70" rx="8" fill="#EFE8DD"/><path d="M92 214h26v16a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z" fill="#CF979B"/><path d="M118 218h4a6 6 0 0 1 0 12h-4" stroke="#CF979B" stroke-width="4" fill="none"/>
+    <rect x="142" y="176" width="58" height="86" rx="8" fill="#E8C7C8"/><circle cx="171" cy="214" r="17" fill="#FFFDF9"/><circle cx="171" cy="214" r="8" fill="#CF979B"/>
+    <rect x="208" y="204" width="56" height="58" rx="8" fill="#C9D4E3"/><path d="M220 246l12-16 9 9 12-18" stroke="#7D93B5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+  t2: arch('butter', `
+    <g transform="rotate(-5 170 200)">
+      <path d="M58 128c40-16 80-14 112 6v146c-32-18-72-20-112-6z" fill="#FFFDF9"/><path d="M282 128c-40-16-80-14-112 6v146c32-18 72-20 112-6z" fill="#F7F3EC"/>
+      <path d="M170 134v146" stroke="#E0D5C5" stroke-width="4"/>
+      <path d="M78 154c26-6 48-4 72 4M78 178c26-6 48-4 72 4M78 202c26-6 48-4 72 4M78 226c16-4 28-4 42-1" stroke="#C9D4E3" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M190 158c24-8 46-10 72-4M190 182c14-5 26-7 40-8" stroke="#E8C7C8" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(38 246 176)"><rect x="238" y="96" width="18" height="100" rx="5" fill="#8FAA92"/><rect x="238" y="96" width="18" height="18" rx="5" fill="#CF979B"/><path d="M238 194h18l-9 22z" fill="#F0D9B0"/></g>`),
+  t3: arch('peri', `
+    <circle cx="170" cy="150" r="58" fill="#F6E2A6"/>
+    <path d="M0 330V214c70-42 130-34 186-14 60 22 104 10 154-14v144z" fill="#B8CBB8"/>
+    <g fill="#8FAA92">${[0,1,2,3,4,5].map(n => `<rect x="${50 + n*35}" y="${268 - [18,30,24,14,20,10][n]}" width="23" height="${[18,30,24,14,20,10][n] + 22}" rx="9"/>`).join('')}</g>
+    <rect x="260" y="224" width="23" height="66" rx="9" fill="#FFFDF9"/>`)
+};
+
 const templateGrid = document.querySelector('#templateGrid');
 if (templateGrid) {
   templateGrid.innerHTML = templates.map(t => `
-    <article class="card">
-      <span class="tag ${t.tagClass}">${t.badge}</span>
+    <article class="guide">
+      ${guideArt[t.id] || ''}
       <h3>${t.title}</h3>
-      <p>${t.summary}</p>
-      <div class="tags">
-        <span class="tag butter">${t.previewNote}</span>
-      </div>
-      <button class="btn alt" data-template="${t.id}">Open Guide & Tips</button>
+      <p class="muted">${t.summary}</p>
+      <span class="tag ${t.tagClass}">${t.previewNote}</span>
+      <button class="btn alt" data-template="${t.id}">Open guide</button>
     </article>
   `).join('');
 
@@ -533,7 +756,45 @@ if (templateGrid) {
   });
 }
 
+/* ----- Hero window: sky, sun and suggestion follow the time in Sofia ----- */
+const suggestions = [ // [from hour, text, what it opens]
+  [0,  'Still scrolling? This one’s for you', '[data-open="a1"]'],
+  [5,  'Good morning. Pick a study spot',     '.links [href="#spots"]'],
+  [11, 'Lunch in 10 minutes: tortilla wrap',  '[data-recipe="r1"]'],
+  [13, 'Brain feeling fried? Here’s why',     '[data-open="a2"]'],
+  [17, 'Dinner in 15 minutes: chicken bowl',  '[data-recipe="r2"]'],
+  [22, 'Still scrolling? This one’s for you', '[data-open="a1"]']
+];
+const sunday = ['Sunday plan: a 45-minute reset', '[data-template="t3"]'];
+
+// If this device's clock is wrong by more than 15 minutes, use the web server's clock instead
+let clockFix = 0;
+fetch(location.href, {method:'HEAD', cache:'no-store'}).then(r => {
+  const diff = Date.parse(r.headers.get('date')) - Date.now();
+  if (Math.abs(diff) > 15*60000) { clockFix = diff; updateWindow(); }
+}).catch(() => {});
+
+function updateWindow() {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone:'Europe/Sofia', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+  }).formatToParts(new Date(Date.now() + clockFix)).map(p => [p.type, p.value]));
+  const hour = +parts.hour, time = hour + parts.minute/60, win = $('#window');
+  win.dataset.sky = hour < 5 || hour >= 21 ? 'night' : hour < 10 ? 'morning' : hour < 17 ? 'day' : 'evening';
+  if (win.dataset.sky === 'night') { win.style.removeProperty('--sun-x'); win.style.removeProperty('--sun-y'); }
+  else { // the sun crosses the window in an arc between 5:00 and 21:00
+    const t = (time - 5) / 16;
+    win.style.setProperty('--sun-x', 80 + 240*t + 'px');
+    win.style.setProperty('--sun-y', 262 - 150*Math.sin(Math.PI*t) + 'px');
+  }
+  let [text, target] = suggestions.filter(s => hour >= s[0]).pop().slice(1);
+  if (parts.weekday === 'Sun' && hour >= 11 && hour < 22) [text, target] = sunday;
+  $('#nowTime').textContent = `It’s ${parts.hour}:${parts.minute} in Sofia.`;
+  $('#nowLink').textContent = text;
+  $('#nowLink').onclick = () => document.querySelector(target).click();
+  $('#now').hidden = false;
+}
+updateWindow();
+setInterval(updateWindow, 30000);
 </script>
 </body>
 </html>
-<!-- rebuild -->
