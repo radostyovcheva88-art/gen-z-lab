@@ -51,10 +51,8 @@ const text = {
   'Cameras, postcards and other people’s treasures. Haggle, and don’t trust every “original”.': 'Фотоапарати, картички и чужди съкровища. Пазари се и не вярвай на всеки „оригинал“.',
 
   // Места за учене
-  'Your cozy Sofia laptop-and-latte cheat sheet—filtered by vibe, Wi-Fi, outlets, and budget.': 'Твоят пищов за уютни места с лаптоп и лате в София. Филтрирай по атмосфера, Wi-Fi, контакти и бюджет.',
-  'Filter study spots': 'Филтрирай местата', 'All': 'Всички', 'All places': 'Всички места', 'Quiet': 'Тихо', 'Good Wi-Fi': 'Добър Wi-Fi', 'Lots of Outlets': 'Много контакти', 'Budget-Friendly': 'Достъпни цени', 'Budget-friendly': 'Достъпни цени',
-  'Noise': 'Шум', 'Soft buzz': 'Умерен', 'Lively': 'Оживено', 'Outlets': 'Контакти', 'Some': 'Няколко', 'Lots': 'Много', 'Few': 'Малко', 'View on map': 'Виж на картата',
-  'Center': 'Център', 'Oborishte': 'Оборище', 'Lozenets': 'Лозенец', 'Studentski Grad': 'Студентски град', 'Sofia': 'София', 'Tea House (Чайната)': 'Чайната', '+точка (Plustočka)': '+точка',
+  'Filter study spots': 'Филтрирай местата', 'All': 'Всички', 'View on map': 'Виж на картата',
+  'Center': 'Център', 'Oborishte': 'Оборище', 'Studentski Grad': 'Студентски град', 'Sofia': 'София',
 
   // Калкулатор
   'Macros Calculator': 'Калкулатор за макроси',
@@ -87,7 +85,6 @@ const text = {
   'Sofia Spots': 'Места в София', 'Kind of place': 'Вид място',
   'Places in Sofia to study, walk, see some art and find a good vintage jacket, without spending much.': 'Места в София, където да учиш, да се разходиш, да видиш изкуство и да намериш хубаво винтидж яке, без да харчиш много.',
   'Cafés': 'Кафенета', 'Libraries': 'Библиотеки', 'Parks and walks': 'Паркове и разходки', 'Culture and vintage': 'Култура и винтидж',
-  'Ratings are rough estimates until we visit each café ourselves.': 'Оценките са ориентировъчни, докато не посетим лично всяко кафене.',
   'Prices and hours were checked in December 2026. Look at the official page before you go.': 'Цените и часовете са проверени през декември 2026 г. Погледни официалната страница, преди да тръгнеш.',
   'Website': 'Сайт', 'Price': 'Цена', 'Open': 'Отворено', 'Card': 'Карта', 'Students': 'Студенти', 'Visitors': 'Външни', 'Thursdays': 'Четвъртък', 'Route': 'Маршрут', 'Time': 'Време', 'Good for': 'Подходящо за', 'Borrowing': 'За вкъщи', 'Free': 'Безплатно', 'Vitosha': 'Витоша', 'Slaveykov Square': 'Площад „Славейков“', 'Alexander Nevsky Square': 'Площад „Александър Невски“', 'Eagles’ Bridge': 'Орлов мост', 'City Garden': 'Градската градина',
   'National Library': 'Национална библиотека', 'Big, quiet reading rooms next to Sofia University. Get the card online or at the desk.': 'Големи и тихи читални до Софийския университет. Картата се заявява онлайн или на гише.', 'Free, valid for a year': 'Безплатна, за една година', 'Read there only': 'Чете се само на място',
@@ -100,7 +97,7 @@ const text = {
   'Boyana Waterfall': 'Боянският водопад', 'A 25-metre waterfall above the city. It’s a real hike with steep parts: wear proper shoes and skip it in snow or ice.': 'Водопад, висок 25 метра, точно над града. Истински преход със стръмни участъци: обуй подходящи обувки и не тръгвай при сняг или лед.', 'About 10.5 km, past Momina Skala hut': 'Около 10,5 км през хижа „Момина скала“', 'Around 5 hours': 'Около 5 часа',
   'Kvadrat 500': 'Квадрат 500', 'The National Gallery’s biggest building. Pick three rooms, not all of them.': 'Най-голямата сграда на Националната галерия. Избери три зали, не всичките.', '€2 for everyone': '2 € за всички', 'Tue–Sun 10–18': 'вт–нд 10–18',
   'Sofia City Art Gallery': 'Софийска градска художествена галерия', 'Small enough to see in an hour, and right next to the City Garden.': 'Достатъчно малка, за да я разгледаш за час, и точно до Градската градина.', 'Tue–Sat 10–19, Sun 11–18': 'вт–сб 10–19, нд 11–18',
-  'Antiques market': 'Пазарът за антики', 'Cameras, postcards and other people’s treasures. Looking is free.': 'Фотоапарати, картички и чужди съкровища. Гледането е безплатно.', 'A present with a story': 'Подарък с история', 'Free to look': 'Гледането е безплатно',
+  'Antiques market': 'Пазарът за антики', 'A present with a story': 'Подарък с история', 'Free to look': 'Гледането е безплатно',
   'How to Babushka': 'How to Babushka', 'A vintage shop with clothes from the 70s, 80s and 90s.': 'Винтидж магазин с дрехи от 70-те, 80-те и 90-те.', 'A jacket nobody else has': 'Яке, каквото никой друг няма',
 
   // Пари

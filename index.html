@@ -143,7 +143,7 @@ h1 .sharp{font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
 #spots{background:var(--peri);--curve:62% 38%}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .filters .btn[aria-pressed="true"]{background:var(--butter);border-color:var(--ink)}
-.spots{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.spots{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(max(45%,min(300px,100%)),1fr))}
 .spot{background:var(--paper);border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
 .spot dl{width:100%;margin:auto 0 16px;padding-top:16px}
 .place{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:30px;margin-top:2px}
@@ -159,11 +159,7 @@ h1 .sharp{font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
 .spot .go{display:flex;flex-wrap:wrap;gap:6px 20px}
 .spot dt{white-space:nowrap}
 .spot dd{text-align:right}
-.spots.pairs{grid-template-columns:repeat(auto-fill,minmax(max(45%,min(300px,100%)),1fr))}
-.bars{display:inline-flex;align-items:flex-end;gap:3px;margin-right:8px;vertical-align:-1px}
-.bars i{width:5px;border-radius:3px;background:var(--linen)}
-.bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:10px}.bars i:nth-child(4){height:12px}.bars i:nth-child(5){height:14px}
-.bars i.on{background:var(--sage-d)}
+
 
 /* ===== Macros calculator ===== */
 #macros{background:var(--butter);--curve:36% 64%}
@@ -368,12 +364,13 @@ footer .link{font-weight:400;font-size:1rem}
       </div>
       <div class="filters" id="cafeFilters" role="group" aria-label="Filter study spots">
         <button class="btn alt" data-filter="all" aria-pressed="true">All</button>
-        <button class="btn alt" data-filter="quiet" aria-pressed="false">Quiet</button>
-        <button class="btn alt" data-filter="wifi" aria-pressed="false">Good Wi-Fi</button>
-        <button class="btn alt" data-filter="outlets" aria-pressed="false">Lots of Outlets</button>
-        <button class="btn alt" data-filter="budget" aria-pressed="false">Budget-Friendly</button>
+        <button class="btn alt" data-filter="vitosha" aria-pressed="false">Near Vitosha</button>
+        <button class="btn alt" data-filter="garden" aria-pressed="false">By the Doctors’ Garden</button>
+        <button class="btn alt" data-filter="opera" aria-pressed="false">Near the Opera</button>
+        <button class="btn alt" data-filter="early" aria-pressed="false">Opens early</button>
+        <button class="btn alt" data-filter="late" aria-pressed="false">Open late</button>
       </div>
-      <p class="hint" id="cafeHint">Ratings are rough estimates until we visit each café ourselves.</p>
+      <p class="hint" id="cafeHint">We checked in December 2026 that each of these cafés exists and is open. We haven’t rated them ourselves yet. For today’s hours, open the map.</p>
       <p class="hint" id="placeHint" hidden>Prices and hours were checked in December 2026. Look at the official page before you go.</p>
       <div class="spots" id="spotGrid"></div>
     </div>
@@ -484,6 +481,7 @@ footer .link{font-weight:400;font-size:1rem}
   <div id="modalBody"></div>
 </dialog>
 
+<script src="places.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 
@@ -728,7 +726,7 @@ const articles = {
       <li><strong>19:05:</strong> second block, 45 minutes, on the second target.</li>
       <li><strong>19:50:</strong> ten minutes to check your work and write your bookmark. Done by eight.</li>
     </ul>
-    <p>Home too noisy, or too close to your bed? Take your two targets to a café. The Quiet filter in our Sofia Spots is there for this.</p>
+    <p>Home too noisy, or too close to your bed? Take your two targets to a library or a café. Our Sofia Spots have both.</p>
     <h3>End with a bookmark</h3>
     <p>Before you close the laptop, take one minute to write where you stopped and what comes next. Leroy’s research shows this tiny note helps your mind let go of unfinished work. Tomorrow you start on the exact line, instead of spending ten minutes looking for it.</p>
     <div class="try"><h3>Try this tonight</h3><p>One block. One target. 25 minutes, phone in another room, and a one-minute bookmark at the end. Then close everything and enjoy your evening.</p></div>
@@ -739,52 +737,19 @@ document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
   openModal(b.closest('article').querySelector('h3').textContent, `<p class="time">${minutes} min read</p>` + text);
 });
 
-/* ----- Study spots: edit this list to add real places ----- */
-  const spots = [
-    {name:'Dabov Specialty Coffee', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi']},
-    {name:'Chucky\'s Coffee House', area:'Oborishte', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi']},
-    {name:'Cafeteria', area:'Lozenets', noise:'Quiet', wifi:5, outlets:'Lots of outlets', tags:['quiet','wifi','outlets']},
-    {name:'Barista Coffee and More', area:'Center', noise:'Soft buzz', wifi:4, outlets:'Some outlets', tags:['wifi']},
-    {name:'+точка (Plustočka)', area:'Oborishte', noise:'Quiet', wifi:4, outlets:'Some outlets', tags:['quiet','wifi','budget']},
-    {name:'Urban Coffee / Kofeina', area:'Center', noise:'Lively', wifi:4, outlets:'Lots of outlets', tags:['wifi','outlets','budget']},
-    {name:'Tea House (Чайната)', area:'Center', noise:'Quiet', wifi:4, outlets:'Few outlets', tags:['quiet','wifi','budget']},
-    {name:'Mekitsa & Coffee', area:'Studentski Grad', noise:'Lively', wifi:3, outlets:'Few outlets', tags:['budget']},
-    {name:'Ma Baker', area:'Sofia', noise:'Lively', wifi:4, outlets:'Some outlets', tags:['wifi']}
-  ];
-
-$('#spotGrid').innerHTML = spots.map(s => `
-  <article class="spot" data-kind="cafe" data-tags="${s.tags.join(' ')}">
-    <h3>${s.name}</h3><p class="place"><span class="muted">${s.area}</span>${s.tags.includes('budget') ? '<span class="tag blush">Budget-friendly</span>' : ''}</p>
-    <dl>
-      <div><dt>Noise</dt><dd>${s.noise}</dd></div>
-      <div><dt>Wi-Fi</dt><dd><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n => `<i${n <= s.wifi ? ' class="on"' : ''}></i>`).join('')}</span>${s.wifi}/5</dd></div>
-      <div><dt>Outlets</dt><dd>${s.outlets.replace(/( of)? outlets/, '')}</dd></div>
-    </dl>
-    <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Sofia Bulgaria')}">View on map</a>
-  </article>`).join('');
-
-/* ----- Other places: facts from official pages. "info" rows are [label, text]; "map" is what to look for on the map; "closed" shows a label until that date ----- */
-const places = [
-  {kind:'library', name:'National Library', area:'Center', about:'Big, quiet reading rooms next to Sofia University. Get the card online or at the desk.', info:[['Card','Free, valid for a year'],['Borrowing','Read there only']], site:'https://www.nationallibrary.bg/'},
-  {kind:'library', name:'Sofia City Library', area:'Slaveykov Square', about:'You can work on your own laptop here once you have a card. There are four branches around the city.', info:[['Card','€4.09 a year'],['Borrowing','Up to 7 books']], site:'https://www.libsofia.bg/'},
-  {kind:'library', name:'Sofia University Library', area:'Center', about:'Open to everyone, not only to people who study at the university.', info:[['Card','€10 a year or €1 a day'],['Sofia University','€3 for its students']], site:'https://libsu.uni-sofia.bg/'},
-  {kind:'library', name:'Technical University Library', area:'Studentski Grad', about:'Handy if you live in the dorms and your roommate just discovered the guitar.', info:[['Students','€5 a year'],['Visitors','€4 a day']], site:'https://library.tu-sofia.bg/'},
-  {kind:'park', name:'Doctors’ Garden', area:'Oborishte', about:'A small, calm park right behind the National Library. Made for a break between two chapters.', info:[['Price','Free'],['Good for','A short break']]},
-  {kind:'park', name:'Borisova Gradina', area:'Eagles’ Bridge', about:'The big park for long walks. In summer the City Library brings its Green Libraries to Sofia’s parks.', info:[['Price','Free'],['Good for','A long walk and a podcast']]},
-  {kind:'park', name:'University Botanical Garden', area:'Center', map:'University Botanical Garden 49 Moskovska', about:'Greenhouses, roses and palms in the middle of the city.', closed:['2027-01-31','Closed until 31 January'], info:[['Price','€2 for students, €4 full'],['Open','Wed–Fri 9–17, Sat–Sun 9–18']], site:'http://www.ubg-bg.com/'},
-  {kind:'park', name:'Boyana Waterfall', area:'Vitosha', about:'A 25-metre waterfall above the city. It’s a real hike with steep parts: wear proper shoes and skip it in snow or ice.', info:[['Route','About 10.5 km, past Momina Skala hut'],['Time','Around 5 hours'],['Price','Free']], site:'https://www.komoot.com/smarttour/797072'},
-  {kind:'culture', name:'Kvadrat 500', area:'Alexander Nevsky Square', about:'The National Gallery’s biggest building. Pick three rooms, not all of them.', info:[['Students','€4'],['Under 18','Free'],['Thursdays','€2 for everyone'],['Open','Tue–Sun 10–18']], site:'https://nationalgallery.bg/visiting/kvadrat-500/'},
-  {kind:'culture', name:'Sofia City Art Gallery', area:'City Garden', about:'Small enough to see in an hour, and right next to the City Garden.', info:[['Over 18','€4'],['Free','Second and fourth Thursday'],['Open','Tue–Sat 10–19, Sun 11–18']], site:'https://sghg.bg/en'},
-  {kind:'culture', name:'Antiques market', area:'Alexander Nevsky Square', map:'Antiques market Alexander Nevsky', about:'Cameras, postcards and other people’s treasures. Looking is free.', info:[['Price','Free to look'],['Good for','A present with a story']]},
-  {kind:'culture', name:'How to Babushka', area:'Center', about:'A vintage shop with clothes from the 70s, 80s and 90s.', info:[['Good for','A jacket nobody else has']]}
-];
-$('#spotGrid').insertAdjacentHTML('beforeend', places.map(p => `
-  <article class="spot" data-kind="${p.kind}">
-    <h3>${p.name}</h3><p class="place"><span class="muted">${p.area}</span>${p.closed && new Date().toISOString().slice(0, 10) <= p.closed[0] ? `<span class="tag blush">${p.closed[1]}</span>` : ''}</p>
+/* ----- Places in Sofia: the list is in places.js ----- */
+const places = window.PLACES || [];
+$('#spotGrid').innerHTML = places.map(p => {
+  const label = p.note || (p.closed && new Date().toISOString().slice(0, 10) <= p.closed[0] && p.closed[1]);
+  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.map[0] + ' Sofia') + (p.map[1] ? '&query_place_id=' + p.map[1] : '');
+  return `
+  <article class="spot" data-kind="${p.kind}" data-tags="${(p.tags || []).join(' ')}">
+    <h3>${p.name}</h3><p class="place"><span class="muted">${p.area}</span>${label ? `<span class="tag blush">${label}</span>` : ''}</p>
     <p class="about">${p.about}</p>
-    <dl>${p.info.map(([label, text]) => `<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl>
-    <p class="go"><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.map || p.name) + ' Sofia Bulgaria')}">View on map</a>${p.site ? `<a class="link" target="_blank" rel="noopener" href="${p.site}">Website</a>` : ''}</p>
-  </article>`).join(''));
+    <dl>${p.info.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}</dl>
+    <p class="go"><a class="link" target="_blank" rel="noopener" href="${map}">View on map</a>${p.site ? `<a class="link" target="_blank" rel="noopener" href="${p.site}">${p.site.includes('instagram.com') ? 'Instagram' : 'Website'}</a>` : ''}</p>
+  </article>`;
+}).join('');
 
 let kind = 'cafe', filter = 'all'; // what is on screen now
 function showPlaces() {
@@ -793,7 +758,6 @@ function showPlaces() {
   document.querySelectorAll('[data-kind]').forEach(c => c.hidden = c.dataset.kind !== kind || (kind === 'cafe' && filter !== 'all' && !c.dataset.tags.split(' ').includes(filter)));
   $('#cafeFilters').hidden = $('#cafeHint').hidden = kind !== 'cafe';
   $('#placeHint').hidden = kind === 'cafe';
-  $('#spotGrid').classList.toggle('pairs', kind !== 'cafe');
 }
 document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { kind = b.dataset.show; showPlaces(); });
 document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { filter = b.dataset.filter; showPlaces(); });
@@ -1191,7 +1155,7 @@ $('#aboutLink').onclick = () => openModal('About Gen Z Lab', lang === 'bg' ? dic
     <li><strong>No hustle guilt.</strong> Rest counts.</li>
   </ul>
   <h3>What’s next</h3>
-  <p>The site is brand new and growing. Next we’re visiting the study spots on our list, to take our own photos and check the Wi-Fi, the noise and the outlets ourselves. Until then, treat those ratings as a starting point.</p>`);
+  <p>The site is brand new and growing. Every place in Sofia is checked before it goes on the list. Over time we’ll visit them one by one and add our own photos and impressions.</p>`);
 
 /* ----- Start: build the menu, then switch to Bulgarian if the link or the last visit says so ----- */
 buildMenu();
