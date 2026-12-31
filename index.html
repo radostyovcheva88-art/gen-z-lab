@@ -16,6 +16,9 @@
 <meta property="og:image:alt" content="A window sill with coffee, books and a sleeping phone, looking over Sofia and Vitosha at sunset">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3EC">
+<link rel="alternate" hreflang="en" href="https://radostyovcheva88-art.github.io/gen-z-lab/">
+<link rel="alternate" hreflang="bg" href="https://radostyovcheva88-art.github.io/gen-z-lab/?lang=bg">
+<script>try{if((new URLSearchParams(location.search).get('lang')||localStorage.getItem('genzlab-lang'))==='bg')document.documentElement.className='loading'}catch(e){}</script>
 <link rel="icon" id="tabIcon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,14 +32,19 @@
   /* one step deeper, for drawings only */
   --sage-d:#8FAA92;--blush-d:#CF979B;--butter-d:#E3C473;--peri-d:#9CAFCB;--crust:#D6AF86;
   /* Playfair is only used for Cyrillic names, which Fraunces does not have */
-  --serif:Fraunces,"Playfair Display",Georgia,serif;
+  --serif:Fraunces,"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;
   --hill:clamp(34px,6.5vw,92px);
   color-scheme:light;
 }
+/* Bulgarian: Lora is the soft one, Playfair the sharp one, Sofia Sans for reading */
+html[lang=bg]{--serif:Lora,Georgia,serif;--sans:"Sofia Sans",system-ui,sans-serif;font-size:106%}
+html[lang=bg] h1{font-size:min(7vw,4.8rem);line-height:1.04}
+html[lang=bg] h1 .sharp{font-family:"Playfair Display",serif;font-weight:700}
+.loading body{visibility:hidden}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 html:has(dialog[open]){overflow:hidden}
-body{background:var(--oat);color:var(--ink);font:400 1rem/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--oat);color:var(--ink);font:400 1rem/1.65 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance}
 h2{font-size:clamp(2.1rem,4.6vw,3.25rem);letter-spacing:-.02em;font-variation-settings:"SOFT" 100}
 h3{font-size:1.3rem;letter-spacing:-.005em}
@@ -47,11 +55,11 @@ h3{font-size:1.3rem;letter-spacing:-.005em}
 [hidden]{display:none!important}
 
 /* ===== Buttons and tags ===== */
-.btn{display:inline-block;font:600 .95rem/1.4 "DM Sans",sans-serif;color:var(--ink);background:var(--sage);border:1px solid transparent;border-radius:99px;padding:11px 22px;cursor:pointer;text-decoration:none;transition:background-color .2s}
+.btn{display:inline-block;font:600 .95rem/1.4 var(--sans);color:var(--ink);background:var(--sage);border:1px solid transparent;border-radius:99px;padding:11px 22px;cursor:pointer;text-decoration:none;transition:background-color .2s}
 .btn:hover{background:#A9C0AA}
 .btn.alt{background:transparent;border-color:rgba(74,63,53,.32)}
 .btn.alt:hover{background:rgba(74,63,53,.07)}
-.link{font:600 .95rem/1.5 "DM Sans",sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.link{font:600 .95rem/1.5 var(--sans);color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .link:hover{text-decoration-thickness:2px}
 .tag{display:inline-block;background:var(--sage);border-radius:99px;padding:2px 12px;font-size:.84rem;font-weight:600;white-space:nowrap}
 .tag.blush{background:var(--blush)}.tag.butter{background:var(--butter)}.tag.peri{background:var(--peri)}
@@ -59,11 +67,23 @@ h3{font-size:1.3rem;letter-spacing:-.005em}
 /* ===== Navigation ===== */
 header{position:sticky;top:0;z-index:10;background:var(--oat)}
 nav{display:flex;justify-content:space-between;align-items:center;min-height:68px}
-.brand{font:600 1.4rem var(--serif);font-variation-settings:"SOFT" 100;color:var(--ink);text-decoration:none}
+.brand{font:600 1.4rem Fraunces,Georgia,serif;white-space:nowrap;font-variation-settings:"SOFT" 100;color:var(--ink);text-decoration:none}
 .links{display:flex;gap:28px;list-style:none}
 .links a{color:var(--ink);text-decoration:none}
 .links a:hover{text-decoration:underline;text-underline-offset:6px}
-.burger{display:none}
+.tools{display:flex;align-items:center;gap:12px}
+.burger{padding:8px 20px;min-width:92px;text-align:center}
+.lang{display:flex;background:var(--linen);border-radius:99px;padding:3px}
+.lang button{border:0;border-radius:99px;background:none;color:var(--taupe);font:600 .85rem/1.4 "DM Sans",sans-serif;padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#menu{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-radius:0 0 40px 40px;padding:26px 0 40px;box-shadow:0 34px 44px -22px rgba(74,63,53,.3);max-height:calc(100dvh - 76px);overflow:auto}
+#menuGrid{display:grid;gap:30px 28px;grid-template-columns:repeat(5,1fr)}
+#menu ul{list-style:none;margin-top:8px}
+#menu li button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:400 .98rem/1.35 var(--sans);padding:7px 0;cursor:pointer}
+#menu li button:hover{text-decoration:underline;text-underline-offset:4px}
+.group{display:flex;gap:10px;align-items:flex-end;min-height:2.4em;font:600 1.15rem/1.2 var(--serif);color:var(--ink);text-decoration:none}
+.group::before{content:"";flex:none;width:20px;height:25px;border-radius:10px 10px 3px 3px;background:var(--dot)}
+.group:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ===== Sections are hills: each colour rises over the one before it ===== */
 section{padding-block:clamp(48px,7vw,88px)}
@@ -169,7 +189,7 @@ select{appearance:none;padding-right:38px;text-overflow:ellipsis;background-imag
 #dayList li{display:grid;grid-template-columns:1fr auto auto;gap:8px 20px;align-items:center;padding:10px 8px 10px 0;border-top:1px solid var(--linen);line-height:1.45}
 .count{display:flex;align-items:center;gap:4px}
 .count b{min-width:26px;text-align:center}
-.count button{width:38px;height:38px;border:0;border-radius:50%;background:var(--butter);color:var(--ink);font:600 1.2rem/1 "DM Sans",sans-serif;cursor:pointer}
+.count button{width:38px;height:38px;border:0;border-radius:50%;background:var(--butter);color:var(--ink);font:600 1.2rem/1 var(--sans);cursor:pointer}
 .count button:hover{background:var(--butter-d)}
 
 /* ===== Reset guides ===== */
@@ -213,20 +233,19 @@ footer .link{font-weight:400;font-size:1rem}
   .feature .btn{margin-top:10px}
 }
 @media(max-width:780px){
-  .burger{display:block;padding:8px 18px}
-  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--oat);border-bottom:1px solid var(--sand);padding:8px 20px 16px}
-  .links.open{display:flex}
-  .links a{display:block;padding:11px 0}
+  .links{display:none}
   .calc{grid-template-columns:1fr}
 }
-@media(max-width:560px){#dayList li{grid-template-columns:1fr auto}#dayList .link{grid-row:2;grid-column:1}}
+@media(max-width:980px){#menuGrid{grid-template-columns:repeat(3,1fr)}.group{min-height:0;align-items:flex-start}}
+@media(max-width:560px){#menuGrid{grid-template-columns:1fr;gap:24px}#menu li button{padding:9px 0 9px 30px}#dayList li{grid-template-columns:1fr auto}#dayList .link{grid-row:2;grid-column:1}}
 @media(max-width:640px){
   .hero{grid-template-columns:1fr}
   h1{font-size:clamp(3rem,18.6vw,7rem)}
+  html[lang=bg] h1{font-size:11vw}
   .window{width:min(300px,82%);margin-inline:auto}
   .now{width:max-content;max-width:100%;margin-inline:auto}
 }
-@media(max-width:360px){form{grid-template-columns:1fr}}
+@media(max-width:360px){form{grid-template-columns:1fr}.tools{gap:6px}.burger{min-width:0;padding:8px 12px}.lang button{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.split i{transition:none}}
 </style>
 </head>
@@ -235,15 +254,17 @@ footer .link{font-weight:400;font-size:1rem}
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#top">Gen Z Lab</a>
-    <button class="btn alt burger" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul class="links" id="menu">
+    <ul class="links">
       <li><a href="#articles">Articles</a></li>
       <li><a href="#spots">Sofia Study Spots</a></li>
-      <li><a href="#macros">Macros Calculator</a></li>
       <li><a href="#recipes">Recipes</a></li>
-      <li><a href="#templates">Reset Guides</a></li>
     </ul>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true" aria-label="English">EN</button><button data-lang="bg" aria-pressed="false" aria-label="Български">BG</button></div>
+      <button class="btn burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
   </nav>
+  <div id="menu" hidden><div class="wrap" id="menuGrid"></div></div>
 </header>
 
 <main id="top">
@@ -410,16 +431,76 @@ footer .link{font-weight:400;font-size:1rem}
 <script>
 const $ = s => document.querySelector(s);
 
-/* ----- Mobile menu ----- */
+/* ----- Languages: English is on this page, Bulgarian is in bg.js (loaded the first time it is needed) ----- */
+let lang = 'en', dict = null;
+const inBg = (kind, id) => lang === 'bg' && dict[kind][id];
+function t(s) { // finds the Bulgarian for a piece of English text; unknown text stays as it is
+  if (lang !== 'bg') return s;
+  const key = s.trim(), rule = dict.rules.find(([pattern]) => pattern.test(key));
+  const found = dict.text[key] || (rule && key.replace(...rule));
+  return found ? s.replace(key, () => found) : s;
+}
+function translate(root = document.body) {
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const n = walk.currentNode;
+    if (n.parentNode.nodeName === 'SCRIPT') continue;
+    n.en ??= n.nodeValue;
+    if (n.nodeValue !== t(n.en)) n.nodeValue = t(n.en);
+  }
+  root.querySelectorAll('[aria-label]').forEach(e => { e.en ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', t(e.en)); });
+}
+async function setLang(next) {
+  try {
+    if (next === 'bg' && !dict) {
+      await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'bg.js'; s.onload = ok; s.onerror = fail; document.head.append(s); });
+      dict = window.BG;
+    }
+    lang = next;
+    document.documentElement.lang = next;
+    document.title = t('Gen Z Lab | Soft life, sharp mind.');
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === next));
+    translate();
+    const url = new URL(location); // so a copied link opens in the same language
+    if (next === 'bg') url.searchParams.set('lang', 'bg'); else url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+    localStorage.setItem('genzlab-lang', next);
+  } catch {}
+  document.documentElement.classList.remove('loading');
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+/* ----- Menu: made from what is on the page, so new articles, recipes and guides appear in it by themselves ----- */
 const burger = $('.burger'), menu = $('#menu');
-function setMenu(open){ menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); }
-burger.onclick = () => setMenu(!menu.classList.contains('open'));
-menu.onclick = e => { if (e.target.tagName === 'A') setMenu(false); };
+function buildMenu() {
+  const found = key => [...document.querySelectorAll(`article [data-${key}]`)].map(b => [b.closest('article').querySelector('h3').textContent, `[data-${key}="${b.dataset[key]}"]`]);
+  const filters = [...document.querySelectorAll('[data-filter]')].map(b => [b.dataset.filter === 'all' ? 'All places' : b.textContent, `[data-filter="${b.dataset.filter}"]`]);
+  $('#menuGrid').innerHTML = [
+    ['#articles', 'Articles', 'blush', found('open')],
+    ['#spots', 'Sofia Study Spots', 'peri', filters],
+    ['#recipes', 'Food', 'butter', [['Macros Calculator', '#macros'], ...found('recipe')]],
+    ['#templates', 'Reset Guides', 'sage', found('template')],
+    ['#top', 'Gen Z Lab', 'blush', [['About us', '#aboutLink']]]
+  ].map(([href, title, color, items]) => `<div><a class="group" href="${href}" style="--dot:var(--${color})">${title}</a><ul>${items.map(([name, go]) => `<li><button data-go='${go}'>${name}</button></li>`).join('')}</ul></div>`).join('');
+}
+function setMenu(open) { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.textContent = open ? 'Close' : 'Menu'; translate(burger); }
+burger.onclick = () => setMenu(menu.hidden);
+menu.onclick = e => {
+  const item = e.target.closest('[data-go]');
+  if (item || e.target.closest('a')) setMenu(false);
+  if (!item) return;
+  const target = $(item.dataset.go);
+  if (target.matches('section')) return target.scrollIntoView();
+  if (target.dataset.filter) $('#spots').scrollIntoView();
+  target.click();
+};
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('header')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
 document.querySelectorAll('[data-soon]').forEach(a => a.onclick = e => e.preventDefault());
 
 /* ----- Modal ----- */
 const modal = $('#modal');
-function openModal(title, html){ $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; modal.showModal(); modal.scrollTop = 0; }
+function openModal(title, html){ $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; translate(modal); modal.showModal(); modal.scrollTop = 0; }
 $('#close').onclick = () => modal.close();
 modal.onclick = e => { if (e.target === modal) { // click on backdrop closes
   const r = modal.getBoundingClientRect();
@@ -597,7 +678,7 @@ const articles = {
     ${sources([['Gloria Mark on attention spans', 'https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024'], ['the notification study', 'https://www.eurekalert.org/news-releases/595284'], ['Sophie Leroy on returning to a task', 'https://www.washington.edu/news/2018/01/16/task-interrupted-a-plan-for-returning-helps-you-move-on/'], ['timers versus free breaks, 2023', 'https://pubmed.ncbi.nlm.nih.gov/36859717/'], ['and 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/'], ['the review of short breaks', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9432722/']])}`
 };
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
-  const text = articles[b.dataset.open], minutes = Math.round(text.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200);
+  const text = inBg('articles', b.dataset.open) || articles[b.dataset.open], minutes = Math.round(text.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200);
   openModal(b.closest('article').querySelector('h3').textContent, `<p class="time">${minutes} min read</p>` + text);
 });
 
@@ -727,11 +808,13 @@ function updateTracker() {
       <button class="link" data-id="${r.id}" data-by="-999" aria-label="Remove ${r.name}">Remove</button>
     </li>`).join('');
   document.querySelectorAll('[data-add-recipe]').forEach(b => b.textContent = day.items[b.dataset.addRecipe] ? 'Add one more' : 'Add to day');
+  translate($('#recipes'));
 }
 function openDayList(open) {
   $('#dayList').hidden = !open;
   $('#editDay').setAttribute('aria-expanded', open);
   $('#editDay').textContent = open ? 'Done' : 'Edit';
+  translate($('#editDay'));
 }
 $('#editDay').onclick = () => openDayList($('#dayList').hidden);
 $('#dayList').onclick = e => {
@@ -796,7 +879,7 @@ $('#recipeGrid').innerHTML = recipes.map(r => `
 
 document.querySelectorAll('[data-recipe]').forEach(b => b.onclick = () => {
   const rec = recipes.find(r => r.id === b.dataset.recipe);
-  openModal(rec.name, rec.details);
+  openModal(rec.name, inBg('recipes', rec.id) || rec.details);
 });
 
 document.querySelectorAll('[data-add-recipe]').forEach(b => b.onclick = () => changeItem(b.dataset.addRecipe, 1));
@@ -841,7 +924,7 @@ const templates = [
       <h3>2. Turn Pictures Into Progress</h3>
       <ul>
         <li><strong>Attach 1 weekly habit per bucket:</strong> If it has no recurring action, it stays a wish.</li>
-        <li><strong>Set 90-day milestones:</strong> Break a 12-month board into three 3-month checkpoints so you can course-correct early.</li>
+        <li><strong>Set 90-day milestones:</strong> Break a 12-month board into four 3-month checkpoints so you can course-correct early.</li>
         <li><strong>Keep a "low-battery" version:</strong> Decide what counts as a win on exhausted or exam-heavy weeks.</li>
         <li><strong>Monthly 10-minute audit:</strong> Remove anything you only picked out of FOMO; keep what still pulls you forward.</li>
       </ul>
@@ -941,7 +1024,7 @@ if (templateGrid) {
     btn.onclick = () => {
       const tpl = templates.find(item => item.id === btn.dataset.template);
       if (tpl && typeof openModal === 'function') {
-        openModal(tpl.title, tpl.guideHtml);
+        openModal(tpl.title, inBg('guides', tpl.id) || tpl.guideHtml);
       }
     };
   });
@@ -992,12 +1075,13 @@ function updateWindow() {
   $('#nowLink').textContent = text;
   $('#nowLink').onclick = () => document.querySelector(target).click();
   $('#now').hidden = false;
+  translate($('#now'));
 }
 updateWindow();
 setInterval(() => { updateWindow(); checkNewDay(); }, 30000);
 
 /* ----- About: opened from the link at the very bottom ----- */
-$('#aboutLink').onclick = () => openModal('About Gen Z Lab', `
+$('#aboutLink').onclick = () => openModal('About Gen Z Lab', lang === 'bg' ? dict.about : `
   <p>Gen Z Lab is a small project from Sofia about feeling better without turning your life into a spreadsheet.</p>
   <p>It’s for the days when your brain feels fried, your screen time is a little scary, and every piece of advice online starts with “wake up at 5 AM.” Here you’ll find short reads on focus and habits, easy high-protein meals, reset guides, and places in Sofia where you can study in peace.</p>
   <h3>What we care about</h3>
@@ -1008,6 +1092,10 @@ $('#aboutLink').onclick = () => openModal('About Gen Z Lab', `
   </ul>
   <h3>What’s next</h3>
   <p>The site is brand new and growing. Next we’re visiting the study spots on our list, to take our own photos and check the Wi-Fi, the noise and the outlets ourselves. Until then, treat those ratings as a starting point.</p>`);
+
+/* ----- Start: build the menu, then switch to Bulgarian if the link or the last visit says so ----- */
+buildMenu();
+if (document.documentElement.className === 'loading') setLang('bg');
 </script>
 </body>
 </html>
