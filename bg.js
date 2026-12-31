@@ -33,6 +33,23 @@ const text = {
   'The Deep Focus & Study Reset': 'Дълбок фокус: нов старт за ученето',
   'How attention actually works, plus focus blocks and phone boundaries you can really keep.': 'Как всъщност работи вниманието, плюс блокове за фокус и граници с телефона, които наистина се спазват.',
 
+
+  // Кафенета
+  'Near Vitosha Boulevard': 'Около бул. „Витоша“', 'Near the Doctors’ Garden': 'До Докторската градина', 'Near the Opera': 'Около Операта', 'Near Vitosha': 'Около „Витоша“', 'By the Doctors’ Garden': 'До Докторската градина', 'Opens early': 'Отваря рано', 'Open late': 'Отворено до късно',
+  'Every day': 'Всеки ден', 'Mon–Fri': 'Пн–пт', 'Tue–Fri': 'Вт–пт', 'Sat–Sun': 'Сб–нд', 'Closed on Mondays': 'Затворено в понеделник', 'Graf Ignatiev Street': 'Ул. „Граф Игнатиев“',
+  'We checked in December 2026 that each of these cafés exists and is open. We haven’t rated them ourselves yet. For today’s hours, open the map.': 'През декември 2026 г. проверихме, че всяко от тези кафенета съществува и работи. Още не сме им давали свои оценки. За днешните часове отвори картата.',
+  'Half bookshop, half café. There are more seats and even more books downstairs.': 'Наполовина книжарница, наполовина кафене. Долу има още места и още повече книги.', 'Reading and group projects': 'Четене и групови проекти',
+  'Two floors that feel like an old apartment. One room is for working on laptops, another is for leaving them in your bag.': 'Два етажа, в които е като в стар апартамент. Едната стая е за работа с лаптоп, а в друга лаптопът си остава в раницата.', 'Late study sessions': 'Учене до късно',
+  'Plenty of seats and proper food, in a building that once belonged to the royal stables.': 'Много места и хубава храна в сграда, която някога е била към царските конюшни.', 'A long session with lunch': 'Дълго учене с обяд',
+  'Spacious and modern, with a long matcha list. Students from the area like the tables by the window.': 'Просторно и модерно, с дълго меню с матча. Студентите наоколо обичат масите до прозореца.', 'Matcha and lecture notes': 'Матча и записки от лекции',
+  'A bakery with a second floor, on one of the quieter streets around the garden.': 'Пекарна с втори етаж на една от по-тихите улици около градината.', 'Croissant first, homework second': 'Първо кроасан, после домашно',
+  'A café with its own bookshop and library. They call it a boutique home office in the heart of Sofia.': 'Кафене със собствена книжарница и библиотека. Самите те го наричат бутиков „home office“ в сърцето на София.', 'Quiet work and reading': 'Спокойна работа и четене',
+  'Cakes, jazz and art in an old Sofia house. The doors open at 7, before most lectures do.': 'Торти, джаз и изкуство в стара софийска къща. Отваря в 7, преди да са започнали лекциите.', 'Studying before class': 'Учене преди лекции',
+  'Big and busy, with free Wi-Fi and plenty of people on laptops. Bring headphones.': 'Голямо и оживено, с безплатен Wi-Fi и много хора с лаптопи. Вземи си слушалки.', 'An early start': 'Ранен старт',
+  'They roast their own coffee, and there’s enough space to spread out your notes.': 'Сами си пекат кафето, а мястото стига да си разпръснеш записките.', 'Meeting your project group': 'Среща с групата за проекта',
+  'Small, cozy and very serious about coffee. There’s free Wi-Fi, but the seats go fast.': 'Малко, уютно и много сериозно към кафето. Има безплатен Wi-Fi, но местата свършват бързо.', 'One chapter, one great coffee': 'Една глава и едно страхотно кафе',
+  'Cameras, postcards and other people’s treasures. Haggle, and don’t trust every “original”.': 'Фотоапарати, картички и чужди съкровища. Пазари се и не вярвай на всеки „оригинал“.',
+
   // Места за учене
   'Your cozy Sofia laptop-and-latte cheat sheet—filtered by vibe, Wi-Fi, outlets, and budget.': 'Твоят пищов за уютни места с лаптоп и лате в София. Филтрирай по атмосфера, Wi-Fi, контакти и бюджет.',
   'Filter study spots': 'Филтрирай местата', 'All': 'Всички', 'All places': 'Всички места', 'Quiet': 'Тихо', 'Good Wi-Fi': 'Добър Wi-Fi', 'Lots of Outlets': 'Много контакти', 'Budget-Friendly': 'Достъпни цени', 'Budget-friendly': 'Достъпни цени',
@@ -267,7 +284,7 @@ a5: article('a5', `
 - **18:50:** 15 минути почивка. Раздвижи се, хапни, погледни нещо далечно.
 - **19:05:** втори блок, 45 минути, по втората цел.
 - **19:50:** десет минути, за да провериш работата си и да си оставиш отметка. В осем приключваш.
-Вкъщи е шумно или леглото е твърде близо? Вземи двете си цели и отиди в кафене. Затова е филтърът „Тихо“ в местата за учене.
+Вкъщи е шумно или леглото е твърде близо? Вземи двете си цели и отиди в библиотека или кафене. В „Места в София“ има и от двете.
 # Завърши с отметка
 Преди да затвориш лаптопа, отдели една минута и запиши докъде стигна и какво следва. Проучванията на Лероа показват, че тази малка бележка помага на ума ти да пусне недовършената работа. Утре започваш от точния ред, вместо да го търсиш десет минути.
 ! Пробвай тази вечер | Един блок. Една цел. 25 минути, телефонът в другата стая и накрая една минута за отметка. После затвори всичко и си почивай.`,
@@ -446,6 +463,6 @@ Gen Z Lab е малък проект от София за това как да �
 - **Малки стъпки.** Ако един съвет работи само в перфектен ден, значи не е добър съвет.
 - **Без вина за почивката.** И тя се брои.
 # Какво следва
-Сайтът е съвсем нов и расте. Следва да посетим местата за учене от списъка, за да направим наши снимки и сами да проверим Wi-Fi-а, шума и контактите. Дотогава приемай оценките само като ориентир.`)
+Сайтът е съвсем нов и расте. Всяко място в София е проверено, преди да влезе в списъка. С времето ще обикаляме от едно до друго и ще добавяме наши снимки и впечатления.`)
 };
 })();
