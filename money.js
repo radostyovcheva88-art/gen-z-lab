@@ -112,13 +112,13 @@ Object.assign(articles, {
     <h3>13:30, the market by Alexander Nevsky: free to look</h3>
     <p>Old cameras, postcards, coins, brooches from somebody’s grandmother. You don’t have to buy anything. Pick the strangest object and make up a story about who owned it.</p>
     <h3>14:30, Kvadrat 500: 2 euros</h3>
-    <p>The National Gallery’s biggest building is a few steps away. Don’t try to see everything. Choose three rooms and one favourite painting, then explain it to a friend in a voice message.</p>
+    <p>The National Gallery’s biggest building is a few steps away. Don’t try to see everything. Choose three rooms and one favourite painting, then explain it to a friend in a voice message. If you’re under 18, you get in for free.</p>
     <h3>The bill</h3>
     <p>Museum: 2 euros. Two single transport tickets: 1.60. Total: 3.60 euros. That leaves 6.40 for coffee and something sweet. With a student transport card it’s even less.</p>
     <h3>The weekend version</h3>
     <ul>
-      <li><strong>Botanical Garden, 49 Moskovska Street:</strong> Wednesday to Sunday, 2 euros for students.</li>
-      <li><strong>Sofia City Art Gallery, 1 Gurko Street:</strong> about 2 euros for students, closed on Mondays.</li>
+      <li><strong>Botanical Garden, 49 Moskovska Street:</strong> Wednesday to Sunday, 2 euros for students. Closed until the end of January 2027.</li>
+      <li><strong>Sofia City Art Gallery, 1 Gurko Street:</strong> 4 euros, and free every second and fourth Thursday of the month. Closed on Mondays.</li>
       <li><strong>Vitosha:</strong> free, if your shoes agree.</li>
     </ul>
     <p>Prices and opening hours were checked in December 2026. Look at the official page before you leave, especially around holidays.</p>

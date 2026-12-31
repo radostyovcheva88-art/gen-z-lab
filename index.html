@@ -77,11 +77,12 @@ nav{display:flex;justify-content:space-between;align-items:center;min-height:68p
 .lang button{border:0;border-radius:99px;background:none;color:var(--taupe);font:600 .85rem/1.4 "DM Sans",sans-serif;padding:6px 11px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 #menu{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-radius:0 0 40px 40px;padding:26px 0 40px;box-shadow:0 34px 44px -22px rgba(74,63,53,.3);max-height:calc(100dvh - 76px);overflow:auto}
-#menuGrid{display:grid;gap:30px 28px;grid-template-columns:repeat(5,1fr)}
+#menuGrid{columns:4;column-gap:28px}
+#menuGrid>div{break-inside:avoid;padding-bottom:26px}
 #menu ul{list-style:none;margin-top:8px}
 #menu li button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:400 .98rem/1.35 var(--sans);padding:7px 0;cursor:pointer}
 #menu li button:hover{text-decoration:underline;text-underline-offset:4px}
-.group{display:flex;gap:10px;align-items:flex-end;min-height:2.4em;font:600 1.15rem/1.2 var(--serif);color:var(--ink);text-decoration:none}
+.group{display:flex;gap:10px;align-items:flex-start;font:600 1.15rem/1.2 var(--serif);color:var(--ink);text-decoration:none}
 .group::before{content:"";flex:none;width:20px;height:25px;border-radius:10px 10px 3px 3px;background:var(--dot)}
 .group:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -140,8 +141,8 @@ h1 .sharp{font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
 
 /* ===== Study spots ===== */
 #spots{background:var(--peri);--curve:62% 38%}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--oat)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters .btn[aria-pressed="true"]{background:var(--butter);border-color:var(--ink)}
 .spots{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .spot{background:var(--paper);border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
 .spot dl{width:100%;margin:auto 0 16px;padding-top:16px}
@@ -149,6 +150,16 @@ h1 .sharp{font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
 .spot dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--linen);font-size:.95rem}
 .spot dt{color:var(--taupe)}
 .spot dd{font-weight:600}
+.kinds{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.kinds .btn{background:var(--paper);padding:13px 24px;font-size:1rem}
+.kinds .btn[aria-pressed="true"]{background:var(--ink);color:var(--oat)}
+.filters .btn{padding:7px 16px;font-size:.9rem}
+.hint{color:var(--taupe);font-size:.95rem;margin:-6px 0 22px}
+.spot .about{margin-top:8px;line-height:1.5}
+.spot .go{display:flex;flex-wrap:wrap;gap:6px 20px}
+.spot dt{white-space:nowrap}
+.spot dd{text-align:right}
+.spots.pairs{grid-template-columns:repeat(auto-fill,minmax(max(45%,min(300px,100%)),1fr))}
 .bars{display:inline-flex;align-items:flex-end;gap:3px;margin-right:8px;vertical-align:-1px}
 .bars i{width:5px;border-radius:3px;background:var(--linen)}
 .bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:10px}.bars i:nth-child(4){height:12px}.bars i:nth-child(5){height:14px}
@@ -201,6 +212,18 @@ select{appearance:none;padding-right:38px;text-overflow:ellipsis;background-imag
 .guide .btn{margin-top:auto}
 .guide .tag{margin-bottom:8px;white-space:normal;border-radius:13px;font-size:.8rem;padding:3px 10px}
 
+/* ===== Money ===== */
+#money{background:var(--blush);--curve:46% 54%}
+#money .row{border-color:rgba(74,63,53,.18)}
+#money .muted,#money .lead{color:#574B41}
+.purse{grid-template-columns:1fr;align-self:start}
+.purse h3{font-size:clamp(1.5rem,2.6vw,1.9rem);font-variation-settings:"SOFT" 100}
+.purse .note{margin:0;font-size:.9rem}
+#moneyOut{background:var(--butter);border-radius:20px;padding:18px 20px}
+#perDay{font:600 1.15rem/1.3 var(--serif)}
+#perDay.big{font-size:clamp(2.1rem,4.4vw,2.9rem);line-height:1.1}
+#perWeek{margin-top:4px}
+
 /* ===== Reading window ===== */
 dialog{margin:auto;width:min(680px,100% - 24px);max-height:88vh;border:0;border-radius:28px;background:var(--paper);color:var(--ink);padding:0 clamp(22px,5vw,48px) 40px}
 dialog::backdrop{background:rgba(74,63,53,.5)}
@@ -236,8 +259,8 @@ footer .link{font-weight:400;font-size:1rem}
   .links{display:none}
   .calc{grid-template-columns:1fr}
 }
-@media(max-width:980px){#menuGrid{grid-template-columns:repeat(3,1fr)}.group{min-height:0;align-items:flex-start}}
-@media(max-width:560px){#menuGrid{grid-template-columns:1fr;gap:24px}#menu li button{padding:9px 0 9px 30px}#dayList li{grid-template-columns:1fr auto}#dayList .link{grid-row:2;grid-column:1}}
+@media(max-width:980px){#menuGrid{columns:3}}
+@media(max-width:560px){#menuGrid{columns:1}#menu li button{padding:9px 0 9px 30px}#dayList li{grid-template-columns:1fr auto}#dayList .link{grid-row:2;grid-column:1}}
 @media(max-width:640px){
   .hero{grid-template-columns:1fr}
   h1{font-size:clamp(3rem,18.6vw,7rem)}
@@ -256,7 +279,7 @@ footer .link{font-weight:400;font-size:1rem}
     <a class="brand" href="#top">Gen Z Lab</a>
     <ul class="links">
       <li><a href="#articles">Articles</a></li>
-      <li><a href="#spots">Sofia Study Spots</a></li>
+      <li><a href="#spots">Sofia Spots</a></li>
       <li><a href="#recipes">Recipes</a></li>
     </ul>
     <div class="tools">
@@ -332,18 +355,26 @@ footer .link{font-weight:400;font-size:1rem}
     </div>
   </section>
 
-  <!-- ===== Study spots ===== -->
+  <!-- ===== Sofia spots ===== -->
   <section class="band before-band" id="spots">
     <div class="wrap">
-      <h2>Sofia Study Spots</h2>
-      <p class="lead">Your cozy Sofia laptop-and-latte cheat sheet—filtered by vibe, Wi-Fi, outlets, and budget.</p>
-      <div class="filters" role="group" aria-label="Filter study spots">
+      <h2>Sofia Spots</h2>
+      <p class="lead">Places in Sofia to study, walk, see some art and find a good vintage jacket, without spending much.</p>
+      <div class="kinds" role="group" aria-label="Kind of place">
+        <button class="btn" data-show="cafe" aria-pressed="true">Cafés</button>
+        <button class="btn" data-show="library" aria-pressed="false">Libraries</button>
+        <button class="btn" data-show="park" aria-pressed="false">Parks and walks</button>
+        <button class="btn" data-show="culture" aria-pressed="false">Culture and vintage</button>
+      </div>
+      <div class="filters" id="cafeFilters" role="group" aria-label="Filter study spots">
         <button class="btn alt" data-filter="all" aria-pressed="true">All</button>
         <button class="btn alt" data-filter="quiet" aria-pressed="false">Quiet</button>
         <button class="btn alt" data-filter="wifi" aria-pressed="false">Good Wi-Fi</button>
         <button class="btn alt" data-filter="outlets" aria-pressed="false">Lots of Outlets</button>
         <button class="btn alt" data-filter="budget" aria-pressed="false">Budget-Friendly</button>
       </div>
+      <p class="hint" id="cafeHint">Ratings are rough estimates until we visit each café ourselves.</p>
+      <p class="hint" id="placeHint" hidden>Prices and hours were checked in December 2026. Look at the official page before you go.</p>
       <div class="spots" id="spotGrid"></div>
     </div>
   </section>
@@ -407,6 +438,31 @@ footer .link{font-weight:400;font-size:1rem}
       <h2>Reset Guides</h2>
       <p class="lead">Practical playbooks for building direction, clearing your head, and resetting your week.</p>
       <div class="guides" id="templateGrid"></div>
+    </div>
+  </section>
+  <!-- ===== Money ===== -->
+  <section class="band before-band" id="money">
+    <div class="wrap">
+      <h2>Money</h2>
+      <p class="lead">Student money without the guilt: a budget that survives the month, a calm first job and a small safety net.</p>
+      <div class="read">
+        <form class="purse" id="moneyForm">
+          <h3>How much can I spend a day?</h3>
+          <label>Money I have now (€)<input id="have" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+          <label>Bills I still have to pay (€)<input id="bills" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label>Days until more money comes<input id="days" type="number" min="1" max="366" inputmode="numeric" required></label>
+          <button class="btn" type="submit">Work it out</button>
+          <div id="moneyOut" aria-live="polite" hidden><p id="perDay"></p><p id="perWeek"></p></div>
+          <p class="note">Nothing you type here is saved or sent anywhere.</p>
+        </form>
+        <div class="rows">
+          <article class="row"><h3>A Good Day in Sofia for Under 10 Euros</h3><span class="tag peri">Sofia</span><p class="muted">A library, a garden, a market and a museum. Bring a sandwich.</p><button class="link" data-open="m5">Read article</button></article>
+          <article class="row"><h3>A Student Budget That Survives the Month</h3><span class="tag butter">Budget</span><p class="muted">Think in days, not months.</p><button class="link" data-open="m1">Read article</button></article>
+          <article class="row"><h3>Your First Job: What to Check Before You Say Yes</h3><span class="tag">Work</span><p class="muted">Five minutes of boring questions that save months of stress.</p><button class="link" data-open="m2">Read article</button></article>
+          <article class="row"><h3>How to Save When There’s Nothing Left to Save</h3><span class="tag butter">Saving</span><p class="muted">Start with 5 euros and a fund called Oops.</p><button class="link" data-open="m3">Read article</button></article>
+          <article class="row"><h3>Easy Money for Your Bank Account? It’s a Trap</h3><span class="tag peri">Safety</span><p class="muted">How students become money mules without knowing it.</p><button class="link" data-open="m4">Read article</button></article>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -473,11 +529,12 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(
 /* ----- Menu: made from what is on the page, so new articles, recipes and guides appear in it by themselves ----- */
 const burger = $('.burger'), menu = $('#menu');
 function buildMenu() {
-  const found = key => [...document.querySelectorAll(`article [data-${key}]`)].map(b => [b.closest('article').querySelector('h3').textContent, `[data-${key}="${b.dataset[key]}"]`]);
-  const filters = [...document.querySelectorAll('[data-filter]')].map(b => [b.dataset.filter === 'all' ? 'All places' : b.textContent, `[data-filter="${b.dataset.filter}"]`]);
+  const found = (key, box = 'main') => [...document.querySelectorAll(`${box} article [data-${key}]`)].map(b => [b.closest('article').querySelector('h3').textContent, `[data-${key}="${b.dataset[key]}"]`]);
+  const kinds = [...document.querySelectorAll('[data-show]')].map(b => [b.textContent, `[data-show="${b.dataset.show}"]`]);
   $('#menuGrid').innerHTML = [
-    ['#articles', 'Articles', 'blush', found('open')],
-    ['#spots', 'Sofia Study Spots', 'peri', filters],
+    ['#articles', 'Articles', 'blush', found('open', '#articles')],
+    ['#spots', 'Sofia Spots', 'peri', kinds],
+    ['#money', 'Money', 'blush', [['Daily budget calculator', '#money'], ...found('open', '#money')]],
     ['#recipes', 'Food', 'butter', [['Macros Calculator', '#macros'], ...found('recipe')]],
     ['#templates', 'Reset Guides', 'sage', found('template')],
     ['#top', 'Gen Z Lab', 'blush', [['About us', '#aboutLink']]]
@@ -491,7 +548,7 @@ menu.onclick = e => {
   if (!item) return;
   const target = $(item.dataset.go);
   if (target.matches('section')) return target.scrollIntoView();
-  if (target.dataset.filter) $('#spots').scrollIntoView();
+  if (target.dataset.show) $('#spots').scrollIntoView();
   target.click();
 };
 document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('header')) setMenu(false); });
@@ -671,7 +728,7 @@ const articles = {
       <li><strong>19:05:</strong> second block, 45 minutes, on the second target.</li>
       <li><strong>19:50:</strong> ten minutes to check your work and write your bookmark. Done by eight.</li>
     </ul>
-    <p>Home too noisy, or too close to your bed? Take your two targets to a café. The Quiet filter in our Sofia Study Spots is there for this.</p>
+    <p>Home too noisy, or too close to your bed? Take your two targets to a café. The Quiet filter in our Sofia Spots is there for this.</p>
     <h3>End with a bookmark</h3>
     <p>Before you close the laptop, take one minute to write where you stopped and what comes next. Leroy’s research shows this tiny note helps your mind let go of unfinished work. Tomorrow you start on the exact line, instead of spending ten minutes looking for it.</p>
     <div class="try"><h3>Try this tonight</h3><p>One block. One target. 25 minutes, phone in another room, and a one-minute bookmark at the end. Then close everything and enjoy your evening.</p></div>
@@ -696,7 +753,7 @@ document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
   ];
 
 $('#spotGrid').innerHTML = spots.map(s => `
-  <article class="spot" data-tags="${s.tags.join(' ')}">
+  <article class="spot" data-kind="cafe" data-tags="${s.tags.join(' ')}">
     <h3>${s.name}</h3><p class="place"><span class="muted">${s.area}</span>${s.tags.includes('budget') ? '<span class="tag blush">Budget-friendly</span>' : ''}</p>
     <dl>
       <div><dt>Noise</dt><dd>${s.noise}</dd></div>
@@ -706,11 +763,52 @@ $('#spotGrid').innerHTML = spots.map(s => `
     <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Sofia Bulgaria')}">View on map</a>
   </article>`).join('');
 
-document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => {
-  const f = btn.dataset.filter;
-  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn));
-  document.querySelectorAll('[data-tags]').forEach(c => c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f));
-});
+/* ----- Other places: facts from official pages. "info" rows are [label, text]; "map" is what to look for on the map; "closed" shows a label until that date ----- */
+const places = [
+  {kind:'library', name:'National Library', area:'Center', about:'Big, quiet reading rooms next to Sofia University. Get the card online or at the desk.', info:[['Card','Free, valid for a year'],['Borrowing','Read there only']], site:'https://www.nationallibrary.bg/'},
+  {kind:'library', name:'Sofia City Library', area:'Slaveykov Square', about:'You can work on your own laptop here once you have a card. There are four branches around the city.', info:[['Card','€4.09 a year'],['Borrowing','Up to 7 books']], site:'https://www.libsofia.bg/'},
+  {kind:'library', name:'Sofia University Library', area:'Center', about:'Open to everyone, not only to people who study at the university.', info:[['Card','€10 a year or €1 a day'],['Sofia University','€3 for its students']], site:'https://libsu.uni-sofia.bg/'},
+  {kind:'library', name:'Technical University Library', area:'Studentski Grad', about:'Handy if you live in the dorms and your roommate just discovered the guitar.', info:[['Students','€5 a year'],['Visitors','€4 a day']], site:'https://library.tu-sofia.bg/'},
+  {kind:'park', name:'Doctors’ Garden', area:'Oborishte', about:'A small, calm park right behind the National Library. Made for a break between two chapters.', info:[['Price','Free'],['Good for','A short break']]},
+  {kind:'park', name:'Borisova Gradina', area:'Eagles’ Bridge', about:'The big park for long walks. In summer the City Library brings its Green Libraries to Sofia’s parks.', info:[['Price','Free'],['Good for','A long walk and a podcast']]},
+  {kind:'park', name:'University Botanical Garden', area:'Center', map:'University Botanical Garden 49 Moskovska', about:'Greenhouses, roses and palms in the middle of the city.', closed:['2027-01-31','Closed until 31 January'], info:[['Price','€2 for students, €4 full'],['Open','Wed–Fri 9–17, Sat–Sun 9–18']], site:'http://www.ubg-bg.com/'},
+  {kind:'park', name:'Boyana Waterfall', area:'Vitosha', about:'A 25-metre waterfall above the city. It’s a real hike with steep parts: wear proper shoes and skip it in snow or ice.', info:[['Route','About 10.5 km, past Momina Skala hut'],['Time','Around 5 hours'],['Price','Free']], site:'https://www.komoot.com/smarttour/797072'},
+  {kind:'culture', name:'Kvadrat 500', area:'Alexander Nevsky Square', about:'The National Gallery’s biggest building. Pick three rooms, not all of them.', info:[['Students','€4'],['Under 18','Free'],['Thursdays','€2 for everyone'],['Open','Tue–Sun 10–18']], site:'https://nationalgallery.bg/visiting/kvadrat-500/'},
+  {kind:'culture', name:'Sofia City Art Gallery', area:'City Garden', about:'Small enough to see in an hour, and right next to the City Garden.', info:[['Over 18','€4'],['Free','Second and fourth Thursday'],['Open','Tue–Sat 10–19, Sun 11–18']], site:'https://sghg.bg/en'},
+  {kind:'culture', name:'Antiques market', area:'Alexander Nevsky Square', map:'Antiques market Alexander Nevsky', about:'Cameras, postcards and other people’s treasures. Looking is free.', info:[['Price','Free to look'],['Good for','A present with a story']]},
+  {kind:'culture', name:'How to Babushka', area:'Center', about:'A vintage shop with clothes from the 70s, 80s and 90s.', info:[['Good for','A jacket nobody else has']]}
+];
+$('#spotGrid').insertAdjacentHTML('beforeend', places.map(p => `
+  <article class="spot" data-kind="${p.kind}">
+    <h3>${p.name}</h3><p class="place"><span class="muted">${p.area}</span>${p.closed && new Date().toISOString().slice(0, 10) <= p.closed[0] ? `<span class="tag blush">${p.closed[1]}</span>` : ''}</p>
+    <p class="about">${p.about}</p>
+    <dl>${p.info.map(([label, text]) => `<div><dt>${label}</dt><dd>${text}</dd></div>`).join('')}</dl>
+    <p class="go"><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.map || p.name) + ' Sofia Bulgaria')}">View on map</a>${p.site ? `<a class="link" target="_blank" rel="noopener" href="${p.site}">Website</a>` : ''}</p>
+  </article>`).join(''));
+
+let kind = 'cafe', filter = 'all'; // what is on screen now
+function showPlaces() {
+  document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', b.dataset.show === kind));
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
+  document.querySelectorAll('[data-kind]').forEach(c => c.hidden = c.dataset.kind !== kind || (kind === 'cafe' && filter !== 'all' && !c.dataset.tags.split(' ').includes(filter)));
+  $('#cafeFilters').hidden = $('#cafeHint').hidden = kind !== 'cafe';
+  $('#placeHint').hidden = kind === 'cafe';
+  $('#spotGrid').classList.toggle('pairs', kind !== 'cafe');
+}
+document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { kind = b.dataset.show; showPlaces(); });
+document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { filter = b.dataset.filter; showPlaces(); });
+showPlaces();
+
+/* ----- Money: how much a day ----- */
+$('#moneyForm').onsubmit = e => {
+  e.preventDefault();
+  const left = $('#have').value - $('#bills').value, days = +$('#days').value, aDay = Math.floor(left / days * 100) / 100;
+  $('#perDay').className = left < 0 ? '' : 'big';
+  $('#perDay').textContent = left < 0 ? 'Your bills are bigger than what you have.' : `€${aDay.toFixed(2)} a day`;
+  $('#perWeek').textContent = left < 0 ? 'Cover rent, food and medicine first, and talk to someone early: your family, your university or the person you owe.' : days >= 7 ? `That’s about €${Math.round(aDay * 7)} a week.` : '';
+  $('#moneyOut').hidden = false;
+  translate($('#moneyOut'));
+};
 
 /* ----- High-Protein Recipes ----- */
 const recipes = [
@@ -1048,6 +1146,7 @@ const suggestions = [ // [from hour, text, what it opens]
   [22, 'Still scrolling? This one’s for you', '[data-open="a1"]']
 ];
 const sunday = ['Sunday plan: a 45-minute reset', '[data-template="t3"]'];
+const thursday = ['It’s Thursday: museum tickets for €2', '[data-open="m5"]'];
 
 // If this device's clock is wrong by more than 15 minutes, use the web server's clock instead
 let clockFix = 0;
@@ -1071,6 +1170,7 @@ function updateWindow() {
   setTabIcon(win.dataset.sky);
   let [text, target] = suggestions.filter(s => hour >= s[0]).pop().slice(1);
   if (parts.weekday === 'Sun' && hour >= 11 && hour < 22) [text, target] = sunday;
+  if (parts.weekday === 'Thu' && hour >= 10 && hour < 15) [text, target] = thursday;
   $('#nowTime').textContent = `It’s ${parts.hour}:${parts.minute} in Sofia.`;
   $('#nowLink').textContent = text;
   $('#nowLink').onclick = () => document.querySelector(target).click();
@@ -1095,7 +1195,8 @@ $('#aboutLink').onclick = () => openModal('About Gen Z Lab', lang === 'bg' ? dic
 
 /* ----- Start: build the menu, then switch to Bulgarian if the link or the last visit says so ----- */
 buildMenu();
-if (document.documentElement.className === 'loading') setLang('bg');
+if (document.documentElement.className === 'loading') addEventListener('DOMContentLoaded', () => setLang('bg'));
 </script>
+<script src="money.js"></script>
 </body>
 </html>
