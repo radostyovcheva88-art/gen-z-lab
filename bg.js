@@ -112,6 +112,13 @@ const text = {
   'How to Save When There’s Nothing Left to Save': 'Как да спестяваш, когато няма какво да спестиш', 'Start with 5 euros and a fund called Oops.': 'Започни с 5 евро и фонд на име „Опа“.',
   'Easy Money for Your Bank Account? It’s a Trap': 'Лесни пари срещу банковата ти сметка? Това е капан', 'How students become money mules without knowing it.': 'Как студенти стават финансови мулета, без да разберат.',
   'It’s Thursday: museum tickets for €2': 'Четвъртък е: музеи за 2 €',
+  // Шаблони
+  'Templates': 'Шаблони', 'Vision board maker': 'Направи си vision board', 'Fill them in right here, save the picture and put it where you’ll see it every day.': 'Попълни ги направо тук, запази картинката и я сложи там, където ще я виждаш всеки ден.',
+  'Your vision board': 'Твоят vision board', 'Vision board 2027': 'Vision board 2027', 'Six parts of your life, a picture for each. Tap a window to add a photo, or choose several at once.': 'Шест части от живота ти и снимка за всяка. Натисни прозорче, за да добавиш снимка, или избери няколко наведнъж.',
+  'Size': 'Размер', 'For my phone': 'За телефона', 'For my laptop': 'За лаптопа', 'Title': 'Заглавие', 'Save the picture': 'Запази картинката', 'Your photos stay on your device. Nothing is uploaded.': 'Снимките остават на твоето устройство. Нищо не се качва.',
+  'My 2027': 'Моята 2027', 'Pictures on top, one small habit underneath.': 'Отгоре снимки, отдолу по един малък навик.', 'Every week': 'Всяка седмица',
+  'Study & career': 'Учене и кариера', 'Strength & energy': 'Сила и енергия', 'Style & space': 'Стил и среда', 'Relationships': 'Отношения', 'Daily rituals': 'Ежедневни ритуали',
+  '4 focus blocks': '4 блока за фокус', '2 workouts': '2 тренировки', '1 cosy corner': '1 подреден ъгъл', '€5 in the Oops Fund': '5 € във фонд „Опа“', '1 coffee with a friend': '1 кафе с приятел', '10 calm minutes': '10 спокойни минути',
   // Сесия, линкове, филтър
   'Exams': 'Сесия', 'Exam Season': 'Сесия', 'Daily Budget Calculator': 'Колко мога да харча?', 'Share': 'Сподели', 'Link copied': 'Линкът е копиран', 'Know someone who needs this?': 'Познаваш ли някого, на когото ще е полезно?',
   'A calm plan, a timer that drinks coffee with you, and somewhere warm to sit.': 'Спокоен план, таймер, който пие кафе с теб, и топло място за учене.',

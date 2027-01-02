@@ -613,6 +613,7 @@ function buildMenu() {
     ['#articles', 'Articles', 'blush', found('open', '#articles')],
     ['#exams', 'Exam Season', 'butter', [['Topics-a-day calculator', '#exams'], ['Study timer', '#timer'], ...found('open', '#exams')]],
     ['#spots', 'Sofia Spots', 'peri', kinds],
+    ...($('#boards') ? [['#boards', 'Templates', 'butter', [['Vision board maker', '#boards']]]] : []),
     ['#money', 'Money', 'blush', [['Daily budget calculator', '#money'], ...found('open', '#money')]],
     ['#recipes', 'Food', 'butter', [['Macros Calculator', '#macros'], ...found('recipe')]],
     ['#templates', 'Reset Guides', 'sage', found('template')],
@@ -1406,5 +1407,6 @@ addEventListener('DOMContentLoaded', async () => {
 </script>
 <script src="money.js"></script>
 <script src="exams.js"></script>
+<script src="templates.js"></script>
 </body>
 </html>
