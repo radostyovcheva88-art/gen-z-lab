@@ -154,6 +154,7 @@ if (new URLSearchParams(location.search).get('preview') === 'templates') {
     a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   };
+  document.fonts.addEventListener('loadingdone', draw); // the letters may arrive after the first drawing
   new MutationObserver(show).observe(document.documentElement, {attributeFilter: ['lang']});
   buildMenu();
   show();
